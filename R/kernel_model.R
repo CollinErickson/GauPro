@@ -684,7 +684,12 @@ GauPro_kernel_model <- R6::R6Class(
         if (!mean_dist) {
           kxx <- kxx + diag(self$nug * self$s2_hat, nrow(XX))
         }
-        covmatdat <- kxx - t(kx.xx) %*% self$Kinv %*% kx.xx
+        if (NROW(self$Kchol) == nrow(kx.xx)) {
+          cov_reduction <- crossprod(backsolve(self$Kchol, kx.xx, transpose = TRUE))
+        } else {
+          cov_reduction <- t(kx.xx) %*% self$Kinv %*% kx.xx
+        }
+        covmatdat <- kxx - cov_reduction
 
         if (self$normalize) {
           covmatdat <- covmatdat * self$normalize_sd ^ 2
@@ -744,7 +749,12 @@ GauPro_kernel_model <- R6::R6Class(
       if (!mean_dist) {
         diag.kxx <- diag.kxx + self$nug * self$s2_hat
       }
-      s2 <- diag.kxx - colSums( (kx.xx) * (self$Kinv %*% kx.xx))
+      if (NROW(self$Kchol) == nrow(kx.xx)) {
+        var_reduction <- colSums(backsolve(self$Kchol, kx.xx, transpose = TRUE)^2)
+      } else {
+        var_reduction <- colSums(kx.xx * (self$Kinv %*% kx.xx))
+      }
+      s2 <- diag.kxx - var_reduction
 
       if (self$normalize) {
         s2 <- s2 * self$normalize_sd ^ 2
@@ -2250,11 +2260,13 @@ GauPro_kernel_model <- R6::R6Class(
       # summary(c(K3inv - solve(self$K)))
 
       # self$K <- K3
+      self$Kchol <- NULL
       self$Kinv <- K3inv
 
       # self$mu_hatX <- self$trend$Z(X=self$X)
       # Just rbind new values
       self$mu_hatX <- rbind(self$mu_hatX,self$trend$Z(X=Xnew))
+      self$Kinv_Z_minus_mu_hatX <- c(self$Kinv %*% (self$Z - self$mu_hatX))
 
       invisible(self)
     },
@@ -2857,7 +2869,11 @@ GauPro_kernel_model <- R6::R6Class(
       KX.XX <- self$kernel$k(self$X, XX)
       dKX.XX <- self$kernel$dC_dx(X=self$X,XX=XX)
       # -2 * dK %*% self$Kinv %*% KX.XX
-      t2 <- self$Kinv %*% KX.XX
+      if (NROW(self$Kchol) == nrow(KX.XX)) {
+        t2 <- backsolve(self$Kchol, backsolve(self$Kchol, KX.XX, transpose = TRUE))
+      } else {
+        t2 <- self$Kinv %*% KX.XX
+      }
       ds2 <- matrix(NA, nrow(XX), ncol(XX))
       for (i in 1:nrow(XX)) {
         ds2[i, ] <- (-2 * dKX.XX[i, , ] %*% t2[, i])[,1]

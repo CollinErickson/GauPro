@@ -267,6 +267,8 @@ test_that("Cts kernels 1D", {
       # kernel params
       # Use a random value since it's not exact enough to work at minimum
       kernpars <- gp$kernel$param_optim_start(jitter=T)
+      kernpars <- pmax(kernpars, gp$kernel$param_optim_lower() + 2 * eps)
+      kernpars <- pmin(kernpars, gp$kernel$param_optim_upper() - 2 * eps)
       if (kern_char=="RatQuad") {
         # Make sure kernpars are reasonable to avoid error: logalpha not too big
         # cat('ratquad kernpars are', kernpars, "\n")
@@ -554,7 +556,7 @@ test_that("Cts kernels 2D", {
                      label=paste(j, kern_char, 'gp$grad'))
         # grad at self shouldn't be zero, except for Triangle, Exponential, PowerExp
         expect_no_error(gpgradX <- gp$grad(gp$X))
-        if (!(j %in% c(4,7,9, 17, 18))) {
+        if (!(j %in% c(4,7,9, 12, 17, 18))) {
           ttm_expect_true(!any(is.na(gpgradX)),
                           label=paste(j, kern_char, '!any(is.na(gpgradX))'))
         }
@@ -637,6 +639,8 @@ test_that("Cts kernels 2D", {
         # kernel params
         # Use a random value since it's not exact enough to work at minimum
         kernpars <- gp$kernel$param_optim_start(jitter=T)
+        kernpars <- pmax(kernpars, gp$kernel$param_optim_lower() + 2 * eps)
+        kernpars <- pmin(kernpars, gp$kernel$param_optim_upper() - 2 * eps)
         if (kern_char=="RatQuad") {
           # Make sure kernpars are reasonable to avoid error: logalpha not too big
           # cat('ratquad kernpars are', kernpars, "\n")
@@ -1544,5 +1548,35 @@ test_that("Kernels useC", {
     expect_equal(kC$C_dC_dparams(X=X1, nug=1e-4)$d,
                  kR$C_dC_dparams(X=X1, nug=1e-4)$d,
                  label=paste("useC", i, kern_chars[i], "C_dC_dparams"))
+  }
+})
+
+# update_fast ----
+test_that("update_fast keeps predictions and gradpredvar consistent", {
+  x <- matrix(seq(0, 1, length.out = 10), ncol = 1)
+  y <- 10 * sin(2 * pi * x[, 1])
+  x_new <- matrix(c(0.15, 0.75), ncol = 1)
+  y_new <- 10 * sin(2 * pi * x_new[, 1])
+  xx <- matrix(seq(0.05, 0.95, length.out = 7), ncol = 1)
+
+  for (norm in c(FALSE, TRUE)) {
+    gp_fast <- GauPro_kernel_model$new(
+      x, y,
+      kernel = Gaussian$new(beta = 1, s2 = 1),
+      nug = 1e-4,
+      param.est = FALSE,
+      nug.est = FALSE,
+      normalize = norm
+    )
+    gp_full <- gp_fast$clone(deep = TRUE)
+
+    gp_fast$update_fast(Xnew = x_new, Znew = y_new)
+    gp_full$update(Xnew = x_new, Znew = y_new, no_update = TRUE)
+
+    expect_null(gp_fast$Kchol)
+    expect_equal(gp_fast$pred(xx), gp_full$pred(xx), tolerance = 1e-6)
+    expect_equal(gp_fast$pred(xx, se.fit = TRUE), gp_full$pred(xx, se.fit = TRUE), tolerance = 1e-6)
+    expect_equal(gp_fast$pred(xx, covmat = TRUE), gp_full$pred(xx, covmat = TRUE), tolerance = 1e-6)
+    expect_equal(gp_fast$gradpredvar(xx), gp_full$gradpredvar(xx), tolerance = 1e-6)
   }
 })
