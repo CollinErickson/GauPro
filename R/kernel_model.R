@@ -685,10 +685,11 @@ GauPro_kernel_model <- R6::R6Class(
           kxx <- kxx + diag(self$nug * self$s2_hat, nrow(XX))
         }
         if (!is.null(self$Kchol) && nrow(self$Kchol) == nrow(kx.xx)) {
-          covmatdat <- kxx - crossprod(backsolve(self$Kchol, kx.xx, transpose = TRUE))
+          cov_reduction <- crossprod(backsolve(self$Kchol, kx.xx, transpose = TRUE))
         } else {
-          covmatdat <- kxx - t(kx.xx) %*% self$Kinv %*% kx.xx
+          cov_reduction <- t(kx.xx) %*% self$Kinv %*% kx.xx
         }
+        covmatdat <- kxx - cov_reduction
 
         if (self$normalize) {
           covmatdat <- covmatdat * self$normalize_sd ^ 2
@@ -749,10 +750,11 @@ GauPro_kernel_model <- R6::R6Class(
         diag.kxx <- diag.kxx + self$nug * self$s2_hat
       }
       if (!is.null(self$Kchol) && nrow(self$Kchol) == nrow(kx.xx)) {
-        s2 <- diag.kxx - colSums(backsolve(self$Kchol, kx.xx, transpose = TRUE)^2)
+        var_reduction <- colSums(backsolve(self$Kchol, kx.xx, transpose = TRUE)^2)
       } else {
-        s2 <- diag.kxx - colSums( (kx.xx) * (self$Kinv %*% kx.xx))
+        var_reduction <- colSums(kx.xx * (self$Kinv %*% kx.xx))
       }
+      s2 <- diag.kxx - var_reduction
 
       if (self$normalize) {
         s2 <- s2 * self$normalize_sd ^ 2
