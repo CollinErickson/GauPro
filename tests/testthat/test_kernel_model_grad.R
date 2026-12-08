@@ -105,3 +105,32 @@ test_that("grad_norm2 for Gaussian", { # only implemented for Gaussian now
 
 })
 
+test_that("PowerExp dC_dx works with vector and scalar alpha (#12)", {
+  X <- matrix(c(0.1, 0.2, 0.6, 0.9), ncol = 2, byrow = TRUE)
+  XX <- matrix(c(0.3, 0.5), ncol = 2)
+  k_vec <- PowerExp$new(D = 2, alpha = c(0.5, 1.5), beta = c(0, 0))
+  dC_vec <- k_vec$dC_dx(XX = XX, X = X)
+  expect_equal(dim(dC_vec), c(1, 2, 2))
+  for (k in seq_len(nrow(X))) {
+    expected <- numDeriv::grad(function(x) k_vec$k(x, X[k, ]), XX[1, ])
+    expect_equal(dC_vec[1, , k], expected, tolerance = 1e-6)
+  }
+
+  # Multiple query points, distinct beta, and non-unit s2
+  XX2 <- matrix(c(0.3, 0.5, 0.8, 0.1, -0.2, 0.7), ncol = 2, byrow = TRUE)
+  k_vec2 <- PowerExp$new(D = 2, alpha = c(0.5, 1.5), beta = c(-0.2, 0.3), s2 = 1.7)
+  dC_vec2 <- k_vec2$dC_dx(XX = XX2, X = X)
+  expect_equal(dim(dC_vec2), c(nrow(XX2), ncol(X), nrow(X)))
+  for (i in seq_len(nrow(XX2))) {
+    for (k in seq_len(nrow(X))) {
+      expected <- numDeriv::grad(function(x) k_vec2$k(x, X[k, ]), XX2[i, ])
+      expect_equal(dC_vec2[i, , k], expected, tolerance = 1e-6)
+    }
+  }
+
+  # Scalar alpha matches repeated vector alpha
+  k_scalar <- PowerExp$new(D = 2, alpha = 1.5, beta = c(-0.2, 0.3), s2 = 1.7)
+  k_rep <- PowerExp$new(D = 2, alpha = c(1.5, 1.5), beta = c(-0.2, 0.3), s2 = 1.7)
+  expect_equal(k_scalar$dC_dx(XX = XX2, X = X), k_rep$dC_dx(XX = XX2, X = X))
+})
+

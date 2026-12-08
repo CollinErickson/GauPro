@@ -281,11 +281,11 @@ PowerExp <- R6::R6Class(
       nn <- nrow(XX)
       dC_dx <- array(NA, dim=c(nn, d, n))
       for (i in 1:nn) {
-        alphaj <- if (length(alpha)==1) alpha else alpha[j]
         for (k in 1:n) {
           r2 <- sum(theta * abs(XX[i,] - X[k,])^alpha)
           CC <- s2 * exp(-r2)
           for (j in 1:d) {
+            alphaj <- if (length(alpha)==1) alpha else alpha[j]
             dC_dx[i, j, k] <- CC * (-1) * theta[j] * alphaj *
               abs(XX[i, j]-X[k, j]) ^ (alphaj-1) * sign(XX[i, j]-X[k, j])
           }
