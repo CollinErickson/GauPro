@@ -105,3 +105,44 @@ test_that("grad_norm2 for Gaussian", { # only implemented for Gaussian now
 
 })
 
+test_that("PowerExp dC_dparams handles shared coordinates and duplicate rows for scalar alpha", {
+  X_grid <- as.matrix(expand.grid(c(0, 0.5), c(0, 0.7)))
+  X <- rbind(X_grid, X_grid[1, ]) # Include duplicate row
+
+  for (a in c(0.5, 1.5)) {
+    k_scalar <- PowerExp$new(D = 2, alpha = a, beta = c(-0.2, 0.3), s2 = 1.7)
+    k_vec <- PowerExp$new(D = 2, alpha = c(a, a), beta = c(-0.2, 0.3), s2 = 1.7)
+
+    dC_scalar <- k_scalar$dC_dparams(X = X, nug = 1e-4)
+    dC_vec <- k_vec$dC_dparams(X = X, nug = 1e-4)
+
+    expect_false(anyNA(dC_scalar))
+    expect_equal(dC_scalar[3, , ], dC_vec[3, , ] + dC_vec[4, , ])
+    expect_equal(dC_scalar[3, 1, 5], 0) # Duplicate row pair
+    expect_equal(dC_scalar[3, 5, 1], 0)
+
+    for (i in seq_len(nrow(X))) {
+      for (j in seq_len(nrow(X))) {
+        expected <- numDeriv::grad(function(alpha) k_scalar$k(X[i, ], X[j, ], alpha = alpha), a)
+        expect_equal(dC_scalar[3, i, j], expected, tolerance = 1e-6)
+      }
+    }
+  }
+
+  # Model-level deviance_grad is finite and matches numeric derivative on a 2D grid
+  y_grid <- X_grid[, 1] + 2 * X_grid[, 2]
+  gp <- GauPro_kernel_model$new(
+    X = X_grid, Z = y_grid,
+    kernel = PowerExp$new(D = 2, alpha = 1.5, beta = c(-0.2, 0.3), s2 = 1.7),
+    nug = 1e-3, param.est = FALSE, nug.est = FALSE
+  )
+  p <- gp$kernel$param_optim_start()
+  dg <- gp$deviance_grad(params = p, nug.update = TRUE)
+  expect_true(all(is.finite(dg)))
+  num_dg_alpha <- numDeriv::grad(
+    function(alpha) gp$deviance(params = replace(p, 3L, alpha)),
+    p[3L]
+  )
+  expect_equal(dg[4L], num_dg_alpha, tolerance = 1e-6)
+})
+
