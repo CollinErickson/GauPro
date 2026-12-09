@@ -302,13 +302,30 @@ PowerExp <- R6::R6Class(
     param_optim_start = function(jitter=F, y, beta_est=self$beta_est,
                                  alpha_est=self$alpha_est,
                                  s2_est=self$s2_est) {
-      if (beta_est) {vec <- c(self$beta)} else {vec <- c()}
-      if (alpha_est) {vec <- c(vec, self$alpha)} else {}
-      if (s2_est) {vec <- c(vec, self$logs2)} else {}
-      if (jitter && beta_est) {
-        # vec <- vec + c(self$beta_optim_jitter,  0)
-        vec[1:length(self$beta)] = vec[1:length(self$beta)] +
-          rnorm(length(self$beta), 0, 1)
+      vec <- numeric(0)
+      if (beta_est) {
+        b <- self$beta
+        if (jitter) {
+          b <- b + rnorm(length(b), 0, 1)
+        }
+        b <- pmin(pmax(b, self$beta_lower), self$beta_upper)
+        vec <- c(vec, b)
+      }
+      if (alpha_est) {
+        a <- self$alpha
+        if (jitter) {
+          a <- a + rnorm(length(a), 0, 0.2)
+        }
+        a <- pmin(pmax(a, self$alpha_lower), self$alpha_upper)
+        vec <- c(vec, a)
+      }
+      if (s2_est) {
+        s <- self$logs2
+        if (jitter) {
+          s <- s + rnorm(length(s), 0, 1)
+        }
+        s <- pmin(pmax(s, self$logs2_lower), self$logs2_upper)
+        vec <- c(vec, s)
       }
       vec
     },
@@ -321,12 +338,30 @@ PowerExp <- R6::R6Class(
     param_optim_start0 = function(jitter=F, y, beta_est=self$beta_est,
                                   alpha_est=self$alpha_est,
                                   s2_est=self$s2_est) {
-      if (beta_est) {vec <- rep(0, self$beta_length)} else {vec <- c()}
-      if (alpha_est) {vec <- c(vec, 1)} else {}
-      if (s2_est) {vec <- c(vec, 0)} else {}
-      if (jitter && beta_est) {
-        vec[1:length(self$beta)] = vec[1:length(self$beta)] +
-          rnorm(length(self$beta), 0, 1)
+      vec <- numeric(0)
+      if (beta_est) {
+        b <- rep(0, self$beta_length)
+        if (jitter) {
+          b <- b + rnorm(length(b), 0, 1)
+        }
+        b <- pmin(pmax(b, self$beta_lower), self$beta_upper)
+        vec <- c(vec, b)
+      }
+      if (alpha_est) {
+        a <- rep(1, length(self$alpha))
+        if (jitter) {
+          a <- a + rnorm(length(a), 0, 0.2)
+        }
+        a <- pmin(pmax(a, self$alpha_lower), self$alpha_upper)
+        vec <- c(vec, a)
+      }
+      if (s2_est) {
+        s <- 0
+        if (jitter) {
+          s <- s + rnorm(length(s), 0, 1)
+        }
+        s <- pmin(pmax(s, self$logs2_lower), self$logs2_upper)
+        vec <- c(vec, s)
       }
       vec
     },
