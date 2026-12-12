@@ -263,3 +263,62 @@ test_that("param_optim_start s2 falls within range", {
     expect_true(par1[length(par1)] <= log(s2_upper, 10))
   }
 })
+
+test_that("PowerExp param_optim_start and param_optim_start0 jitter and clamp all params", {
+  # Boundary parameters are both jittered off the boundary and clamped within bounds
+  k_bound <- PowerExp$new(
+    D = 2, alpha = 1e-8, beta = c(-8, 6), s2 = 1e8,
+    alpha_lower = 1e-8, alpha_upper = 2,
+    beta_lower = -8, beta_upper = 6,
+    s2_lower = 1e-8, s2_upper = 1e8
+  )
+  lo <- k_bound$param_optim_lower()
+  hi <- k_bound$param_optim_upper()
+  expect_equal(k_bound$param_optim_start(jitter = FALSE), c(-8, 6, 1e-8, 8))
+
+  draws <- replicate(40, k_bound$param_optim_start(jitter = TRUE))
+  expect_true(all(draws >= lo))
+  expect_true(all(draws <= hi))
+  expect_true(all(apply(draws, 1, function(r) length(unique(r)) > 1L)))
+
+  # Out-of-bounds initial values and tight bounds are clamped
+  k_oob <- PowerExp$new(
+    D = 2, alpha = 0, beta = c(-9, 7), s2 = 7.4,
+    alpha_lower = 1e-8, alpha_upper = 2,
+    s2_lower = 7.2, s2_upper = 8.2
+  )
+  expect_equal(k_oob$param_optim_start(jitter = FALSE), c(-8, 6, 1e-8, log10(7.4)))
+  expect_equal(k_oob$param_optim_start0(jitter = FALSE), c(0, 0, 1, log10(7.2)))
+
+  # Vector alpha in param_optim_start and param_optim_start0
+  k_vec <- PowerExp$new(D = 2, alpha = c(0.5, 1.5), beta = c(0, 0), s2 = 1)
+  lo_v <- k_vec$param_optim_lower()
+  hi_v <- k_vec$param_optim_upper()
+  expect_equal(k_vec$param_optim_start0(jitter = FALSE), c(0, 0, 1, 1, 0))
+
+  draws_v <- replicate(40, k_vec$param_optim_start(jitter = TRUE))
+  expect_equal(nrow(draws_v), 5L)
+  expect_true(all(draws_v >= lo_v))
+  expect_true(all(draws_v <= hi_v))
+  expect_true(all(apply(draws_v, 1, function(r) length(unique(r)) > 1L)))
+
+  draws0_v <- replicate(40, k_vec$param_optim_start0(jitter = TRUE))
+  expect_equal(nrow(draws0_v), 5L)
+  expect_true(all(draws0_v >= lo_v))
+  expect_true(all(draws0_v <= hi_v))
+  expect_true(all(apply(draws0_v, 1, function(r) length(unique(r)) > 1L)))
+
+  # Disabled *_est flags omit corresponding parameters
+  expect_equal(
+    k_vec$param_optim_start(jitter = TRUE, beta_est = FALSE, alpha_est = FALSE, s2_est = FALSE),
+    numeric(0)
+  )
+  expect_equal(
+    k_vec$param_optim_start0(jitter = TRUE, beta_est = FALSE, alpha_est = FALSE, s2_est = FALSE),
+    numeric(0)
+  )
+  expect_length(
+    k_vec$param_optim_start(jitter = TRUE, beta_est = FALSE, alpha_est = TRUE, s2_est = FALSE),
+    2L
+  )
+})

@@ -302,13 +302,21 @@ PowerExp <- R6::R6Class(
     param_optim_start = function(jitter=F, y, beta_est=self$beta_est,
                                  alpha_est=self$alpha_est,
                                  s2_est=self$s2_est) {
-      if (beta_est) {vec <- c(self$beta)} else {vec <- c()}
-      if (alpha_est) {vec <- c(vec, self$alpha)} else {}
-      if (s2_est) {vec <- c(vec, self$logs2)} else {}
-      if (jitter && beta_est) {
-        # vec <- vec + c(self$beta_optim_jitter,  0)
-        vec[1:length(self$beta)] = vec[1:length(self$beta)] +
-          rnorm(length(self$beta), 0, 1)
+      vec <- numeric(0)
+      if (beta_est) {
+        vec <- c(vec, maybe_jitter(
+          self$beta, jitter, self$beta_lower, self$beta_upper
+        ))
+      }
+      if (alpha_est) {
+        vec <- c(vec, maybe_jitter(
+          self$alpha, jitter, self$alpha_lower, self$alpha_upper, sd = 0.2
+        ))
+      }
+      if (s2_est) {
+        vec <- c(vec, maybe_jitter(
+          self$logs2, jitter, self$logs2_lower, self$logs2_upper
+        ))
       }
       vec
     },
@@ -321,12 +329,22 @@ PowerExp <- R6::R6Class(
     param_optim_start0 = function(jitter=F, y, beta_est=self$beta_est,
                                   alpha_est=self$alpha_est,
                                   s2_est=self$s2_est) {
-      if (beta_est) {vec <- rep(0, self$beta_length)} else {vec <- c()}
-      if (alpha_est) {vec <- c(vec, 1)} else {}
-      if (s2_est) {vec <- c(vec, 0)} else {}
-      if (jitter && beta_est) {
-        vec[1:length(self$beta)] = vec[1:length(self$beta)] +
-          rnorm(length(self$beta), 0, 1)
+      vec <- numeric(0)
+      if (beta_est) {
+        vec <- c(vec, maybe_jitter(
+          rep(0, self$beta_length), jitter, self$beta_lower, self$beta_upper
+        ))
+      }
+      if (alpha_est) {
+        vec <- c(vec, maybe_jitter(
+          rep(1, length(self$alpha)), jitter,
+          self$alpha_lower, self$alpha_upper, sd = 0.2
+        ))
+      }
+      if (s2_est) {
+        vec <- c(vec, maybe_jitter(
+          0, jitter, self$logs2_lower, self$logs2_upper
+        ))
       }
       vec
     },
@@ -427,5 +445,12 @@ k_PowerExp <- function(alpha=1.95, beta, s2=1, D,
     s2_est=s2_est,
     useC=useC
   )
+}
+
+maybe_jitter <- function(x, jitter, lower, upper, sd = 1) {
+  if (jitter) {
+    x <- x + rnorm(length(x), 0, sd)
+  }
+  pmin(pmax(x, lower), upper)
 }
 
