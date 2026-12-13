@@ -617,6 +617,17 @@ test_that("Cts kernels 2D", {
       expect_equal(df, dfg$fn)
       expect_equal(dg, dfg$gr, tolerance = 1e-4)
 
+      # Check dC_dparams when X has a duplicate row
+      X_dup <- rbind(gp$X[1:2, , drop = FALSE], gp$X[1, ])
+      expect_no_error(
+        dC_dup <- gp$kernel$dC_dparams(
+          params = gp$kernel$param_optim_start(), X = X_dup, nug = gp$nug
+        )
+      )
+      expect_false(is.null(dC_dup))
+      expect_true(all(is.finite(dC_dup)),
+                  label = paste(j, kern_char, "dC_dparams duplicate row"))
+
       # Now check numeric gradient
       # Nugget gradient
       eps <- 1e-6 # 1e-8 was too small, caused errors
