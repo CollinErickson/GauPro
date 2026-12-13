@@ -18,6 +18,15 @@ if (requireNamespace('testthatmulti', quietly = TRUE)) {
   ttm_expect_no_error <- testthat::expect_no_error
 }
 
+# Keep 4-point central-difference stencils (params +/- eps) strictly within
+# kernel parameter bounds (2 * eps avoids 1-ULP rounding below lower, e.g. 1e-8).
+clamp_findif_params <- function(params, kernel, eps) {
+  lower <- kernel$param_optim_lower()
+  upper <- kernel$param_optim_upper()
+  margin <- pmin(2 * eps, (upper - lower) / 2)
+  pmin(pmax(params, lower + margin), upper - margin)
+}
+
 # Cts kernels 1D ----
 test_that("Cts kernels 1D", {
   n <- sample(11:18, 1)
@@ -266,7 +275,8 @@ test_that("Cts kernels 1D", {
       goodsofar <- TRUE
       # kernel params
       # Use a random value since it's not exact enough to work at minimum
-      kernpars <- gp$kernel$param_optim_start(jitter=T)
+      kernpars <- clamp_findif_params(gp$kernel$param_optim_start(jitter=TRUE),
+                                      gp$kernel, eps)
       if (kern_char=="RatQuad") {
         # Make sure kernpars are reasonable to avoid error: logalpha not too big
         # cat('ratquad kernpars are', kernpars, "\n")
@@ -636,7 +646,8 @@ test_that("Cts kernels 2D", {
         goodsofar <- TRUE
         # kernel params
         # Use a random value since it's not exact enough to work at minimum
-        kernpars <- gp$kernel$param_optim_start(jitter=T)
+        kernpars <- clamp_findif_params(gp$kernel$param_optim_start(jitter=TRUE),
+                                        gp$kernel, eps)
         if (kern_char=="RatQuad") {
           # Make sure kernpars are reasonable to avoid error: logalpha not too big
           # cat('ratquad kernpars are', kernpars, "\n")
@@ -804,7 +815,8 @@ test_that("Factor kernels", {
 
       # kernel params
       # Use a random value since it's not exact enough to work at minimum
-      kernpars <- gp$kernel$param_optim_start(jitter=T)
+      kernpars <- clamp_findif_params(gp$kernel$param_optim_start(jitter=TRUE),
+                                      gp$kernel, eps)
       actgrad <- gp$deviance_grad(params = kernpars, nug.update = F)
       numgrads <- actgrad*NA
       for (i in 1:length(kernpars)) {
@@ -942,7 +954,8 @@ test_that("Factor kernels in product", {
 
       # kernel params
       # Use a random value since it's not exact enough to work at minimum
-      kernpars <- gp$kernel$param_optim_start(jitter=T)
+      kernpars <- clamp_findif_params(gp$kernel$param_optim_start(jitter=TRUE),
+                                      gp$kernel, eps)
       actgrad <- gp$deviance_grad(params = kernpars, nug.update = F)
       numgrads <- actgrad*NA
       for (i in 1:length(kernpars)) {
