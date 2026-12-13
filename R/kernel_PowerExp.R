@@ -231,14 +231,11 @@ PowerExp <- R6::R6Class(
         alpha_dC_inds <- 1:length(alpha) + self$beta_est * length(beta)
         for (i in seq(1, n-1, 1)) {
           for (j in seq(i+1, n, 1)) {
-            r2 <- sum(theta * abs(X[i,]-X[j,])^alpha)
             if (length(alpha) == 1) {
-              if (r2 == 0) { # Avoid divide by zero error
-                dC_dparams[alpha_dC_inds, i,j] <- 0
-              } else {
-                dC_dparams[alpha_dC_inds, i,j] <- C_nonug[i,j] *
-                  sum((-theta*(abs(X[i,]-X[j,]))^alpha)*log(abs(X[i,]-X[j,])))
-              }
+              d_ij <- abs(X[i, ] - X[j, ])
+              nz <- d_ij > 0 # Avoid 0 * log(0) = NaN on shared coordinates
+              dC_dparams[alpha_dC_inds, i,j] <- C_nonug[i,j] *
+                sum(-theta[nz] * d_ij[nz]^alpha * log(d_ij[nz]))
               dC_dparams[alpha_dC_inds, j,i] <- dC_dparams[alpha_dC_inds, i,j]
             } else { # alpha for each dimension
               for (k in alpha_dim_inds) { #seq(1, length(alpha))) {
