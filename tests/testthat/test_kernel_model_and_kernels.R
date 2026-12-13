@@ -323,7 +323,7 @@ test_that("Cts kernels 2D", {
                   "Ignore", "Product", "Sum",
                   "Gaussian_isotropic", "Matern52_isotropic",
                   "Matern32_isotropic", "Exponential_isotropic",
-                  "Triangle_isotropic")
+                  "Triangle_isotropic", "PowerExp_multiple_alpha")
   kern_list <- list(0,0,0,0,0,0,
                     0,0,0,0,
                     IgnoreIndsKernel$new(Gaussian$new(D=1), 2),
@@ -333,7 +333,8 @@ test_that("Cts kernels 2D", {
                     Matern52$new(D=2, isotropic=T),
                     Matern32$new(D=2, isotropic=T),
                     Exponential$new(D=2, isotropic=T),
-                    Triangle$new(D=2, isotropic=T))
+                    Triangle$new(D=2, isotropic=T),
+                    PowerExp$new(D=2, alpha = c(1.95, 1.5)))
   stopifnot(length(kern_chars) == length(kern_list))
   for (j in 1:length(kern_chars)) {
     # Don't set seed inside ttm, it'll defeat the purpose
