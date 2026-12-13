@@ -617,6 +617,17 @@ test_that("Cts kernels 2D", {
       expect_equal(df, dfg$fn)
       expect_equal(dg, dfg$gr, tolerance = 1e-4)
 
+      # Check dC_dparams when distinct rows share a coordinate
+      X_shared <- rbind(gp$X[1:2, , drop = FALSE], c(gp$X[1, 1], gp$X[2, 2]))
+      expect_no_error(
+        dC_shared <- gp$kernel$dC_dparams(
+          params = gp$kernel$param_optim_start(), X = X_shared, nug = gp$nug
+        )
+      )
+      expect_false(is.null(dC_shared))
+      expect_true(all(is.finite(dC_shared)),
+                  label = paste(j, kern_char, "dC_dparams shared coordinate"))
+
       # Now check numeric gradient
       # Nugget gradient
       eps <- 1e-6 # 1e-8 was too small, caused errors
