@@ -23,8 +23,6 @@ Object of \code{\link[R6]{R6Class}} with methods for fitting GP model.
 }
 \description{
 Kernel R6 class
-
-Kernel R6 class
 }
 \examples{
 kg <- Gaussian$new(D=3)
@@ -34,311 +32,325 @@ cbind(Xtmp, kig$k(Xtmp))
 cbind(Xtmp, kg$k(Xtmp))
 }
 \section{Super class}{
-\code{\link[GauPro:GauPro_kernel]{GauPro::GauPro_kernel}} -> \code{GauPro_kernel_IgnoreInds}
+\code{\link[GauPro:GauPro_kernel]{GauPro_kernel}} -> \code{GauPro_kernel_IgnoreInds}
 }
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{D}}{Number of input dimensions of data}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{D}}{Number of input dimensions of data}
 
-\item{\code{kernel}}{Kernel to use on indices that aren't ignored}
+    \item{\code{kernel}}{Kernel to use on indices that aren't ignored}
 
-\item{\code{ignoreinds}}{Indices to ignore. For a matrix X, these are the columns
+    \item{\code{ignoreinds}}{Indices to ignore. For a matrix X, these are the columns
 to ignore. For example, when those dimensions will be given a different
 kernel, such as for factors.}
-}
-\if{html}{\out{</div>}}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Active bindings}{
-\if{html}{\out{<div class="r6-active-bindings">}}
-\describe{
-\item{\code{s2_est}}{Is s2 being estimated?}
+  \if{html}{\out{<div class="r6-active-bindings">}}
+  \describe{
+    \item{\code{s2_est}}{Is s2 being estimated?}
 
-\item{\code{s2}}{Value of s2 (variance)}
-}
-\if{html}{\out{</div>}}
+    \item{\code{s2}}{Value of s2 (variance)}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-GauPro_kernel_IgnoreInds-new}{\code{IgnoreIndsKernel$new()}}
-\item \href{#method-GauPro_kernel_IgnoreInds-k}{\code{IgnoreIndsKernel$k()}}
-\item \href{#method-GauPro_kernel_IgnoreInds-kone}{\code{IgnoreIndsKernel$kone()}}
-\item \href{#method-GauPro_kernel_IgnoreInds-dC_dparams}{\code{IgnoreIndsKernel$dC_dparams()}}
-\item \href{#method-GauPro_kernel_IgnoreInds-C_dC_dparams}{\code{IgnoreIndsKernel$C_dC_dparams()}}
-\item \href{#method-GauPro_kernel_IgnoreInds-dC_dx}{\code{IgnoreIndsKernel$dC_dx()}}
-\item \href{#method-GauPro_kernel_IgnoreInds-param_optim_start}{\code{IgnoreIndsKernel$param_optim_start()}}
-\item \href{#method-GauPro_kernel_IgnoreInds-param_optim_start0}{\code{IgnoreIndsKernel$param_optim_start0()}}
-\item \href{#method-GauPro_kernel_IgnoreInds-param_optim_lower}{\code{IgnoreIndsKernel$param_optim_lower()}}
-\item \href{#method-GauPro_kernel_IgnoreInds-param_optim_upper}{\code{IgnoreIndsKernel$param_optim_upper()}}
-\item \href{#method-GauPro_kernel_IgnoreInds-set_params_from_optim}{\code{IgnoreIndsKernel$set_params_from_optim()}}
-\item \href{#method-GauPro_kernel_IgnoreInds-s2_from_params}{\code{IgnoreIndsKernel$s2_from_params()}}
-\item \href{#method-GauPro_kernel_IgnoreInds-print}{\code{IgnoreIndsKernel$print()}}
-\item \href{#method-GauPro_kernel_IgnoreInds-clone}{\code{IgnoreIndsKernel$clone()}}
+  \itemize{
+    \item \href{#method-GauPro_kernel_IgnoreInds-initialize}{\code{GauPro_kernel_IgnoreInds$new()}}
+    \item \href{#method-GauPro_kernel_IgnoreInds-k}{\code{GauPro_kernel_IgnoreInds$k()}}
+    \item \href{#method-GauPro_kernel_IgnoreInds-kone}{\code{GauPro_kernel_IgnoreInds$kone()}}
+    \item \href{#method-GauPro_kernel_IgnoreInds-dC_dparams}{\code{GauPro_kernel_IgnoreInds$dC_dparams()}}
+    \item \href{#method-GauPro_kernel_IgnoreInds-C_dC_dparams}{\code{GauPro_kernel_IgnoreInds$C_dC_dparams()}}
+    \item \href{#method-GauPro_kernel_IgnoreInds-dC_dx}{\code{GauPro_kernel_IgnoreInds$dC_dx()}}
+    \item \href{#method-GauPro_kernel_IgnoreInds-param_optim_start}{\code{GauPro_kernel_IgnoreInds$param_optim_start()}}
+    \item \href{#method-GauPro_kernel_IgnoreInds-param_optim_start0}{\code{GauPro_kernel_IgnoreInds$param_optim_start0()}}
+    \item \href{#method-GauPro_kernel_IgnoreInds-param_optim_lower}{\code{GauPro_kernel_IgnoreInds$param_optim_lower()}}
+    \item \href{#method-GauPro_kernel_IgnoreInds-param_optim_upper}{\code{GauPro_kernel_IgnoreInds$param_optim_upper()}}
+    \item \href{#method-GauPro_kernel_IgnoreInds-set_params_from_optim}{\code{GauPro_kernel_IgnoreInds$set_params_from_optim()}}
+    \item \href{#method-GauPro_kernel_IgnoreInds-s2_from_params}{\code{GauPro_kernel_IgnoreInds$s2_from_params()}}
+    \item \href{#method-GauPro_kernel_IgnoreInds-print}{\code{GauPro_kernel_IgnoreInds$print()}}
+    \item \href{#method-GauPro_kernel_IgnoreInds-clone}{\code{GauPro_kernel_IgnoreInds$clone()}}
+  }
 }
-}
-\if{html}{\out{
-<details open><summary>Inherited methods</summary>
+\if{html}{\out{<details open><summary>Inherited methods</summary>
 <ul>
-<li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel" data-id="plot"><a href='../../GauPro/html/GauPro_kernel.html#method-GauPro_kernel-plot'><code>GauPro::GauPro_kernel$plot()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel" data-id="plot"><a href='../../GauPro/html/GauPro_kernel.html#method-GauPro_kernel-plot'><code>GauPro_kernel$plot()</code></a></span></li>
 </ul>
-</details>
-}}
+</details>}}
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-GauPro_kernel_IgnoreInds-new"></a>}}
-\if{latex}{\out{\hypertarget{method-GauPro_kernel_IgnoreInds-new}{}}}
-\subsection{Method \code{new()}}{
-Initialize kernel object
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{IgnoreIndsKernel$new(k, ignoreinds, useC = TRUE)}\if{html}{\out{</div>}}
+\if{html}{\out{<a id="method-GauPro_kernel_IgnoreInds-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-GauPro_kernel_IgnoreInds-initialize}{}}}
+\subsection{\code{GauPro_kernel_IgnoreInds$new()}}{
+  Initialize kernel object
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_IgnoreInds$new(k, ignoreinds, useC = TRUE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{k}}{Kernel to use on the non-ignored indices}
+      \item{\code{ignoreinds}}{Indices of columns of X to ignore.}
+      \item{\code{useC}}{Should C code used? Not implemented for IgnoreInds.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{k}}{Kernel to use on the non-ignored indices}
-
-\item{\code{ignoreinds}}{Indices of columns of X to ignore.}
-
-\item{\code{useC}}{Should C code used? Not implemented for IgnoreInds.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_IgnoreInds-k"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_IgnoreInds-k}{}}}
-\subsection{Method \code{k()}}{
-Calculate covariance between two points
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{IgnoreIndsKernel$k(x, y = NULL, ...)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{x}}{vector.}
-
-\item{\code{y}}{vector, optional. If excluded, find correlation
+\subsection{\code{GauPro_kernel_IgnoreInds$k()}}{
+  Calculate covariance between two points
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_IgnoreInds$k(x, y = NULL, ...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{x}}{vector.}
+      \item{\code{y}}{vector, optional. If excluded, find correlation
 of x with itself.}
+      \item{\code{...}}{Passed to kernel}
+    }
+    \if{html}{\out{</div>}}
+  }
+}
 
-\item{\code{...}}{Passed to kernel}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_IgnoreInds-kone"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_IgnoreInds-kone}{}}}
-\subsection{Method \code{kone()}}{
-Find covariance of two points
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{IgnoreIndsKernel$kone(x, y, ...)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_IgnoreInds$kone()}}{
+  Find covariance of two points
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_IgnoreInds$kone(x, y, ...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{x}}{vector}
+      \item{\code{y}}{vector}
+      \item{\code{...}}{Passed to kernel}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{x}}{vector}
-
-\item{\code{y}}{vector}
-
-\item{\code{...}}{Passed to kernel}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_IgnoreInds-dC_dparams"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_IgnoreInds-dC_dparams}{}}}
-\subsection{Method \code{dC_dparams()}}{
-Derivative of covariance with respect to parameters
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{IgnoreIndsKernel$dC_dparams(params = NULL, X, ...)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_IgnoreInds$dC_dparams()}}{
+  Derivative of covariance with respect to parameters
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_IgnoreInds$dC_dparams(params = NULL, X, ...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{params}}{Kernel parameters}
+      \item{\code{X}}{matrix of points in rows}
+      \item{\code{...}}{Passed to kernel}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{params}}{Kernel parameters}
-
-\item{\code{X}}{matrix of points in rows}
-
-\item{\code{...}}{Passed to kernel}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_IgnoreInds-C_dC_dparams"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_IgnoreInds-C_dC_dparams}{}}}
-\subsection{Method \code{C_dC_dparams()}}{
-Calculate covariance matrix and its derivative
+\subsection{\code{GauPro_kernel_IgnoreInds$C_dC_dparams()}}{
+  Calculate covariance matrix and its derivative
  with respect to parameters
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{IgnoreIndsKernel$C_dC_dparams(params = NULL, X, nug)}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_IgnoreInds$C_dC_dparams(params = NULL, X, nug)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{params}}{Kernel parameters}
+      \item{\code{X}}{matrix of points in rows}
+      \item{\code{nug}}{Value of nugget}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{params}}{Kernel parameters}
-
-\item{\code{X}}{matrix of points in rows}
-
-\item{\code{nug}}{Value of nugget}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_IgnoreInds-dC_dx"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_IgnoreInds-dC_dx}{}}}
-\subsection{Method \code{dC_dx()}}{
-Derivative of covariance with respect to X
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{IgnoreIndsKernel$dC_dx(XX, X, ...)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_IgnoreInds$dC_dx()}}{
+  Derivative of covariance with respect to X
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_IgnoreInds$dC_dx(XX, X, ...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{XX}}{matrix of points}
+      \item{\code{X}}{matrix of points to take derivative with respect to}
+      \item{\code{...}}{Additional arguments passed on to the kernel}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{XX}}{matrix of points}
-
-\item{\code{X}}{matrix of points to take derivative with respect to}
-
-\item{\code{...}}{Additional arguments passed on to the kernel}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_IgnoreInds-param_optim_start"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_IgnoreInds-param_optim_start}{}}}
-\subsection{Method \code{param_optim_start()}}{
-Starting point for parameters for optimization
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{IgnoreIndsKernel$param_optim_start(...)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_IgnoreInds$param_optim_start()}}{
+  Starting point for parameters for optimization
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_IgnoreInds$param_optim_start(...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{...}}{Passed to kernel}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{...}}{Passed to kernel}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_IgnoreInds-param_optim_start0"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_IgnoreInds-param_optim_start0}{}}}
-\subsection{Method \code{param_optim_start0()}}{
-Starting point for parameters for optimization
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{IgnoreIndsKernel$param_optim_start0(...)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_IgnoreInds$param_optim_start0()}}{
+  Starting point for parameters for optimization
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_IgnoreInds$param_optim_start0(...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{...}}{Passed to kernel}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{...}}{Passed to kernel}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_IgnoreInds-param_optim_lower"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_IgnoreInds-param_optim_lower}{}}}
-\subsection{Method \code{param_optim_lower()}}{
-Lower bounds of parameters for optimization
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{IgnoreIndsKernel$param_optim_lower(...)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_IgnoreInds$param_optim_lower()}}{
+  Lower bounds of parameters for optimization
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_IgnoreInds$param_optim_lower(...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{...}}{Passed to kernel}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{...}}{Passed to kernel}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_IgnoreInds-param_optim_upper"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_IgnoreInds-param_optim_upper}{}}}
-\subsection{Method \code{param_optim_upper()}}{
-Upper bounds of parameters for optimization
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{IgnoreIndsKernel$param_optim_upper(...)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_IgnoreInds$param_optim_upper()}}{
+  Upper bounds of parameters for optimization
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_IgnoreInds$param_optim_upper(...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{...}}{Passed to kernel}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{...}}{Passed to kernel}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_IgnoreInds-set_params_from_optim"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_IgnoreInds-set_params_from_optim}{}}}
-\subsection{Method \code{set_params_from_optim()}}{
-Set parameters from optimization output
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{IgnoreIndsKernel$set_params_from_optim(...)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_IgnoreInds$set_params_from_optim()}}{
+  Set parameters from optimization output
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_IgnoreInds$set_params_from_optim(...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{...}}{Passed to kernel}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{...}}{Passed to kernel}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_IgnoreInds-s2_from_params"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_IgnoreInds-s2_from_params}{}}}
-\subsection{Method \code{s2_from_params()}}{
-Get s2 from params vector
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{IgnoreIndsKernel$s2_from_params(...)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_IgnoreInds$s2_from_params()}}{
+  Get s2 from params vector
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_IgnoreInds$s2_from_params(...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{...}}{Passed to kernel}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{...}}{Passed to kernel}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_IgnoreInds-print"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_IgnoreInds-print}{}}}
-\subsection{Method \code{print()}}{
-Print this object
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{IgnoreIndsKernel$print()}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_IgnoreInds$print()}}{
+  Print this object
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_IgnoreInds$print()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_IgnoreInds-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_IgnoreInds-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{IgnoreIndsKernel$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_IgnoreInds$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_IgnoreInds$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

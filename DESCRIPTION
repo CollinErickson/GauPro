@@ -21,7 +21,6 @@ Imports:
     Rcpp,
     R6,
     lbfgs
-RoxygenNote: 7.3.2
 Depends:
     mixopt (> 0.1.0),
     numDeriv,
@@ -44,3 +43,4 @@ VignetteBuilder: knitr
 URL: https://github.com/CollinErickson/GauPro
 BugReports: https://github.com/CollinErickson/GauPro/issues
 Encoding: UTF-8
+Config/roxygen2/version: 8.1.2

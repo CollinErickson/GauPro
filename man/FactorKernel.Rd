@@ -58,11 +58,10 @@ adding a nugget.}
 Object of \code{\link[R6]{R6Class}} with methods for fitting GP model.
 }
 \description{
-Initialize kernel object
-}
-\details{
 For a factor that has been converted to its indices.
 Each factor will need a separate kernel.
+
+Initialize kernel object
 }
 \examples{
 kk <- FactorKernel$new(D=1, nlevels=5, xindex=1)
@@ -107,74 +106,73 @@ plot(k2b)
 
 }
 \section{Super class}{
-\code{\link[GauPro:GauPro_kernel]{GauPro::GauPro_kernel}} -> \code{GauPro_kernel_FactorKernel}
+\code{\link[GauPro:GauPro_kernel]{GauPro_kernel}} -> \code{GauPro_kernel_FactorKernel}
 }
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{p}}{Parameter for correlation}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{p}}{Parameter for correlation}
 
-\item{\code{p_est}}{Should p be estimated?}
+    \item{\code{p_est}}{Should p be estimated?}
 
-\item{\code{p_lower}}{Lower bound of p}
+    \item{\code{p_lower}}{Lower bound of p}
 
-\item{\code{p_upper}}{Upper bound of p}
+    \item{\code{p_upper}}{Upper bound of p}
 
-\item{\code{p_length}}{length of p}
+    \item{\code{p_length}}{length of p}
 
-\item{\code{s2}}{variance}
+    \item{\code{s2}}{variance}
 
-\item{\code{s2_est}}{Is s2 estimated?}
+    \item{\code{s2_est}}{Is s2 estimated?}
 
-\item{\code{logs2}}{Log of s2}
+    \item{\code{logs2}}{Log of s2}
 
-\item{\code{logs2_lower}}{Lower bound of logs2}
+    \item{\code{logs2_lower}}{Lower bound of logs2}
 
-\item{\code{logs2_upper}}{Upper bound of logs2}
+    \item{\code{logs2_upper}}{Upper bound of logs2}
 
-\item{\code{xindex}}{Index of the factor (which column of X)}
+    \item{\code{xindex}}{Index of the factor (which column of X)}
 
-\item{\code{nlevels}}{Number of levels for the factor}
+    \item{\code{nlevels}}{Number of levels for the factor}
 
-\item{\code{offdiagequal}}{What should offdiagonal values be set to when the
+    \item{\code{offdiagequal}}{What should offdiagonal values be set to when the
 indices are the same? Use to avoid decomposition errors, similar to
 adding a nugget.}
-}
-\if{html}{\out{</div>}}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-GauPro_kernel_FactorKernel-new}{\code{FactorKernel$new()}}
-\item \href{#method-GauPro_kernel_FactorKernel-k}{\code{FactorKernel$k()}}
-\item \href{#method-GauPro_kernel_FactorKernel-kone}{\code{FactorKernel$kone()}}
-\item \href{#method-GauPro_kernel_FactorKernel-dC_dparams}{\code{FactorKernel$dC_dparams()}}
-\item \href{#method-GauPro_kernel_FactorKernel-C_dC_dparams}{\code{FactorKernel$C_dC_dparams()}}
-\item \href{#method-GauPro_kernel_FactorKernel-dC_dx}{\code{FactorKernel$dC_dx()}}
-\item \href{#method-GauPro_kernel_FactorKernel-param_optim_start}{\code{FactorKernel$param_optim_start()}}
-\item \href{#method-GauPro_kernel_FactorKernel-param_optim_start0}{\code{FactorKernel$param_optim_start0()}}
-\item \href{#method-GauPro_kernel_FactorKernel-param_optim_lower}{\code{FactorKernel$param_optim_lower()}}
-\item \href{#method-GauPro_kernel_FactorKernel-param_optim_upper}{\code{FactorKernel$param_optim_upper()}}
-\item \href{#method-GauPro_kernel_FactorKernel-set_params_from_optim}{\code{FactorKernel$set_params_from_optim()}}
-\item \href{#method-GauPro_kernel_FactorKernel-s2_from_params}{\code{FactorKernel$s2_from_params()}}
-\item \href{#method-GauPro_kernel_FactorKernel-print}{\code{FactorKernel$print()}}
-\item \href{#method-GauPro_kernel_FactorKernel-clone}{\code{FactorKernel$clone()}}
+  \itemize{
+    \item \href{#method-GauPro_kernel_FactorKernel-initialize}{\code{GauPro_kernel_FactorKernel$new()}}
+    \item \href{#method-GauPro_kernel_FactorKernel-k}{\code{GauPro_kernel_FactorKernel$k()}}
+    \item \href{#method-GauPro_kernel_FactorKernel-kone}{\code{GauPro_kernel_FactorKernel$kone()}}
+    \item \href{#method-GauPro_kernel_FactorKernel-dC_dparams}{\code{GauPro_kernel_FactorKernel$dC_dparams()}}
+    \item \href{#method-GauPro_kernel_FactorKernel-C_dC_dparams}{\code{GauPro_kernel_FactorKernel$C_dC_dparams()}}
+    \item \href{#method-GauPro_kernel_FactorKernel-dC_dx}{\code{GauPro_kernel_FactorKernel$dC_dx()}}
+    \item \href{#method-GauPro_kernel_FactorKernel-param_optim_start}{\code{GauPro_kernel_FactorKernel$param_optim_start()}}
+    \item \href{#method-GauPro_kernel_FactorKernel-param_optim_start0}{\code{GauPro_kernel_FactorKernel$param_optim_start0()}}
+    \item \href{#method-GauPro_kernel_FactorKernel-param_optim_lower}{\code{GauPro_kernel_FactorKernel$param_optim_lower()}}
+    \item \href{#method-GauPro_kernel_FactorKernel-param_optim_upper}{\code{GauPro_kernel_FactorKernel$param_optim_upper()}}
+    \item \href{#method-GauPro_kernel_FactorKernel-set_params_from_optim}{\code{GauPro_kernel_FactorKernel$set_params_from_optim()}}
+    \item \href{#method-GauPro_kernel_FactorKernel-s2_from_params}{\code{GauPro_kernel_FactorKernel$s2_from_params()}}
+    \item \href{#method-GauPro_kernel_FactorKernel-print}{\code{GauPro_kernel_FactorKernel$print()}}
+    \item \href{#method-GauPro_kernel_FactorKernel-clone}{\code{GauPro_kernel_FactorKernel$clone()}}
+  }
 }
-}
-\if{html}{\out{
-<details open><summary>Inherited methods</summary>
+\if{html}{\out{<details open><summary>Inherited methods</summary>
 <ul>
-<li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel" data-id="plot"><a href='../../GauPro/html/GauPro_kernel.html#method-GauPro_kernel-plot'><code>GauPro::GauPro_kernel$plot()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel" data-id="plot"><a href='../../GauPro/html/GauPro_kernel.html#method-GauPro_kernel-plot'><code>GauPro_kernel$plot()</code></a></span></li>
 </ul>
-</details>
-}}
+</details>}}
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-GauPro_kernel_FactorKernel-new"></a>}}
-\if{latex}{\out{\hypertarget{method-GauPro_kernel_FactorKernel-new}{}}}
-\subsection{Method \code{new()}}{
-Initialize kernel object
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FactorKernel$new(
+\if{html}{\out{<a id="method-GauPro_kernel_FactorKernel-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-GauPro_kernel_FactorKernel-initialize}{}}}
+\subsection{\code{GauPro_kernel_FactorKernel$new()}}{
+  Initialize kernel object
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_FactorKernel$new(
   s2 = 1,
   D,
   nlevels,
@@ -188,329 +186,335 @@ Initialize kernel object
   p,
   useC = TRUE,
   offdiagequal = 1 - 1e-06
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{s2}}{Initial variance}
-
-\item{\code{D}}{Number of input dimensions of data}
-
-\item{\code{nlevels}}{Number of levels for the factor}
-
-\item{\code{xindex}}{Index of the factor (which column of X)}
-
-\item{\code{p_lower}}{Lower bound for p}
-
-\item{\code{p_upper}}{Upper bound for p}
-
-\item{\code{p_est}}{Should p be estimated?}
-
-\item{\code{s2_lower}}{Lower bound for s2}
-
-\item{\code{s2_upper}}{Upper bound for s2}
-
-\item{\code{s2_est}}{Should s2 be estimated?}
-
-\item{\code{p}}{Vector of correlations}
-
-\item{\code{useC}}{Should C code used? Not implemented for FactorKernel yet.}
-
-\item{\code{offdiagequal}}{What should offdiagonal values be set to when the
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{s2}}{Initial variance}
+      \item{\code{D}}{Number of input dimensions of data}
+      \item{\code{nlevels}}{Number of levels for the factor}
+      \item{\code{xindex}}{Index of the factor (which column of X)}
+      \item{\code{p_lower}}{Lower bound for p}
+      \item{\code{p_upper}}{Upper bound for p}
+      \item{\code{p_est}}{Should p be estimated?}
+      \item{\code{s2_lower}}{Lower bound for s2}
+      \item{\code{s2_upper}}{Upper bound for s2}
+      \item{\code{s2_est}}{Should s2 be estimated?}
+      \item{\code{p}}{Vector of correlations}
+      \item{\code{useC}}{Should C code used? Not implemented for FactorKernel yet.}
+      \item{\code{offdiagequal}}{What should offdiagonal values be set to when the
 indices are the same? Use to avoid decomposition errors, similar to
 adding a nugget.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
-}
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_FactorKernel-k"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_FactorKernel-k}{}}}
-\subsection{Method \code{k()}}{
-Calculate covariance between two points
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FactorKernel$k(x, y = NULL, p = self$p, s2 = self$s2, params = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{x}}{vector.}
-
-\item{\code{y}}{vector, optional. If excluded, find correlation
+\subsection{\code{GauPro_kernel_FactorKernel$k()}}{
+  Calculate covariance between two points
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_FactorKernel$k(
+  x,
+  y = NULL,
+  p = self$p,
+  s2 = self$s2,
+  params = NULL
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{x}}{vector.}
+      \item{\code{y}}{vector, optional. If excluded, find correlation
 of x with itself.}
-
-\item{\code{p}}{Correlation parameters.}
-
-\item{\code{s2}}{Variance parameter.}
-
-\item{\code{params}}{parameters to use instead of beta and s2.}
+      \item{\code{p}}{Correlation parameters.}
+      \item{\code{s2}}{Variance parameter.}
+      \item{\code{params}}{parameters to use instead of beta and s2.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
-}
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_FactorKernel-kone"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_FactorKernel-kone}{}}}
-\subsection{Method \code{kone()}}{
-Find covariance of two points
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FactorKernel$kone(x, y, p, s2, isdiag = TRUE, offdiagequal = self$offdiagequal)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{x}}{vector}
-
-\item{\code{y}}{vector}
-
-\item{\code{p}}{correlation parameters on regular scale}
-
-\item{\code{s2}}{Variance parameter}
-
-\item{\code{isdiag}}{Is this on the diagonal of the covariance?}
-
-\item{\code{offdiagequal}}{What should offdiagonal values be set to when the
+\subsection{\code{GauPro_kernel_FactorKernel$kone()}}{
+  Find covariance of two points
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_FactorKernel$kone(
+  x,
+  y,
+  p,
+  s2,
+  isdiag = TRUE,
+  offdiagequal = self$offdiagequal
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{x}}{vector}
+      \item{\code{y}}{vector}
+      \item{\code{p}}{correlation parameters on regular scale}
+      \item{\code{s2}}{Variance parameter}
+      \item{\code{isdiag}}{Is this on the diagonal of the covariance?}
+      \item{\code{offdiagequal}}{What should offdiagonal values be set to when the
 indices are the same? Use to avoid decomposition errors, similar to
 adding a nugget.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
-}
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_FactorKernel-dC_dparams"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_FactorKernel-dC_dparams}{}}}
-\subsection{Method \code{dC_dparams()}}{
-Derivative of covariance with respect to parameters
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FactorKernel$dC_dparams(params = NULL, X, C_nonug, C, nug)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_FactorKernel$dC_dparams()}}{
+  Derivative of covariance with respect to parameters
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_FactorKernel$dC_dparams(params = NULL, X, C_nonug, C, nug)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{params}}{Kernel parameters}
+      \item{\code{X}}{matrix of points in rows}
+      \item{\code{C_nonug}}{Covariance without nugget added to diagonal}
+      \item{\code{C}}{Covariance with nugget}
+      \item{\code{nug}}{Value of nugget}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{params}}{Kernel parameters}
-
-\item{\code{X}}{matrix of points in rows}
-
-\item{\code{C_nonug}}{Covariance without nugget added to diagonal}
-
-\item{\code{C}}{Covariance with nugget}
-
-\item{\code{nug}}{Value of nugget}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_FactorKernel-C_dC_dparams"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_FactorKernel-C_dC_dparams}{}}}
-\subsection{Method \code{C_dC_dparams()}}{
-Calculate covariance matrix and its derivative
+\subsection{\code{GauPro_kernel_FactorKernel$C_dC_dparams()}}{
+  Calculate covariance matrix and its derivative
  with respect to parameters
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FactorKernel$C_dC_dparams(params = NULL, X, nug)}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_FactorKernel$C_dC_dparams(params = NULL, X, nug)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{params}}{Kernel parameters}
+      \item{\code{X}}{matrix of points in rows}
+      \item{\code{nug}}{Value of nugget}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{params}}{Kernel parameters}
-
-\item{\code{X}}{matrix of points in rows}
-
-\item{\code{nug}}{Value of nugget}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_FactorKernel-dC_dx"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_FactorKernel-dC_dx}{}}}
-\subsection{Method \code{dC_dx()}}{
-Derivative of covariance with respect to X
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FactorKernel$dC_dx(XX, X, ...)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_FactorKernel$dC_dx()}}{
+  Derivative of covariance with respect to X
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_FactorKernel$dC_dx(XX, X, ...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{XX}}{matrix of points}
+      \item{\code{X}}{matrix of points to take derivative with respect to}
+      \item{\code{...}}{Additional args, not used}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{XX}}{matrix of points}
-
-\item{\code{X}}{matrix of points to take derivative with respect to}
-
-\item{\code{...}}{Additional args, not used}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_FactorKernel-param_optim_start"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_FactorKernel-param_optim_start}{}}}
-\subsection{Method \code{param_optim_start()}}{
-Starting point for parameters for optimization
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FactorKernel$param_optim_start(
+\subsection{\code{GauPro_kernel_FactorKernel$param_optim_start()}}{
+  Starting point for parameters for optimization
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_FactorKernel$param_optim_start(
   jitter = F,
   y,
   p_est = self$p_est,
   s2_est = self$s2_est
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{jitter}}{Should there be a jitter?}
+      \item{\code{y}}{Output}
+      \item{\code{p_est}}{Is p being estimated?}
+      \item{\code{s2_est}}{Is s2 being estimated?}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{jitter}}{Should there be a jitter?}
-
-\item{\code{y}}{Output}
-
-\item{\code{p_est}}{Is p being estimated?}
-
-\item{\code{s2_est}}{Is s2 being estimated?}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_FactorKernel-param_optim_start0"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_FactorKernel-param_optim_start0}{}}}
-\subsection{Method \code{param_optim_start0()}}{
-Starting point for parameters for optimization
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FactorKernel$param_optim_start0(
+\subsection{\code{GauPro_kernel_FactorKernel$param_optim_start0()}}{
+  Starting point for parameters for optimization
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_FactorKernel$param_optim_start0(
   jitter = F,
   y,
   p_est = self$p_est,
   s2_est = self$s2_est
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{jitter}}{Should there be a jitter?}
+      \item{\code{y}}{Output}
+      \item{\code{p_est}}{Is p being estimated?}
+      \item{\code{s2_est}}{Is s2 being estimated?}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{jitter}}{Should there be a jitter?}
-
-\item{\code{y}}{Output}
-
-\item{\code{p_est}}{Is p being estimated?}
-
-\item{\code{s2_est}}{Is s2 being estimated?}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_FactorKernel-param_optim_lower"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_FactorKernel-param_optim_lower}{}}}
-\subsection{Method \code{param_optim_lower()}}{
-Lower bounds of parameters for optimization
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FactorKernel$param_optim_lower(p_est = self$p_est, s2_est = self$s2_est)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_FactorKernel$param_optim_lower()}}{
+  Lower bounds of parameters for optimization
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_FactorKernel$param_optim_lower(
+  p_est = self$p_est,
+  s2_est = self$s2_est
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{p_est}}{Is p being estimated?}
+      \item{\code{s2_est}}{Is s2 being estimated?}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{p_est}}{Is p being estimated?}
-
-\item{\code{s2_est}}{Is s2 being estimated?}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_FactorKernel-param_optim_upper"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_FactorKernel-param_optim_upper}{}}}
-\subsection{Method \code{param_optim_upper()}}{
-Upper bounds of parameters for optimization
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FactorKernel$param_optim_upper(p_est = self$p_est, s2_est = self$s2_est)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_FactorKernel$param_optim_upper()}}{
+  Upper bounds of parameters for optimization
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_FactorKernel$param_optim_upper(
+  p_est = self$p_est,
+  s2_est = self$s2_est
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{p_est}}{Is p being estimated?}
+      \item{\code{s2_est}}{Is s2 being estimated?}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{p_est}}{Is p being estimated?}
-
-\item{\code{s2_est}}{Is s2 being estimated?}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_FactorKernel-set_params_from_optim"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_FactorKernel-set_params_from_optim}{}}}
-\subsection{Method \code{set_params_from_optim()}}{
-Set parameters from optimization output
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FactorKernel$set_params_from_optim(
+\subsection{\code{GauPro_kernel_FactorKernel$set_params_from_optim()}}{
+  Set parameters from optimization output
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_FactorKernel$set_params_from_optim(
   optim_out,
   p_est = self$p_est,
   s2_est = self$s2_est
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{optim_out}}{Output from optimization}
+      \item{\code{p_est}}{Is p being estimated?}
+      \item{\code{s2_est}}{Is s2 being estimated?}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{optim_out}}{Output from optimization}
-
-\item{\code{p_est}}{Is p being estimated?}
-
-\item{\code{s2_est}}{Is s2 being estimated?}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_FactorKernel-s2_from_params"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_FactorKernel-s2_from_params}{}}}
-\subsection{Method \code{s2_from_params()}}{
-Get s2 from params vector
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FactorKernel$s2_from_params(params, s2_est = self$s2_est)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_FactorKernel$s2_from_params()}}{
+  Get s2 from params vector
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_FactorKernel$s2_from_params(params, s2_est = self$s2_est)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{params}}{parameter vector}
+      \item{\code{s2_est}}{Is s2 being estimated?}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{params}}{parameter vector}
-
-\item{\code{s2_est}}{Is s2 being estimated?}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_FactorKernel-print"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_FactorKernel-print}{}}}
-\subsection{Method \code{print()}}{
-Print this object
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FactorKernel$print()}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_FactorKernel$print()}}{
+  Print this object
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_FactorKernel$print()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_FactorKernel-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_FactorKernel-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FactorKernel$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_FactorKernel$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_FactorKernel$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

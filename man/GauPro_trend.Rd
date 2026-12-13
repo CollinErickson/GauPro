@@ -12,40 +12,40 @@ Object of \code{\link[R6]{R6Class}} with methods for fitting GP model.
 }
 \description{
 Trend R6 class
-
-Trend R6 class
 }
 \examples{
 #k <- GauPro_trend$new()
 }
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{D}}{Number of input dimensions of data}
-}
-\if{html}{\out{</div>}}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{D}}{Number of input dimensions of data}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-GauPro_trend-clone}{\code{GauPro_trend$clone()}}
-}
+  \itemize{
+    \item \href{#method-GauPro_trend-clone}{\code{GauPro_trend$clone()}}
+  }
 }
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_trend-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_trend-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_trend$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_trend$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_trend$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

@@ -54,159 +54,160 @@ gp <- GauPro_kernel_model$new(X=x, Z=y, kernel=Gaussian)
 https://scikit-learn.org/stable/modules/permutation_importance.html#id2
 }
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{X}}{Design matrix}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{X}}{Design matrix}
 
-\item{\code{Z}}{Responses}
+    \item{\code{Z}}{Responses}
 
-\item{\code{N}}{Number of data points}
+    \item{\code{N}}{Number of data points}
 
-\item{\code{D}}{Dimension of data}
+    \item{\code{D}}{Dimension of data}
 
-\item{\code{nug.min}}{Minimum value of nugget}
+    \item{\code{nug.min}}{Minimum value of nugget}
 
-\item{\code{nug.max}}{Maximum value of the nugget.}
+    \item{\code{nug.max}}{Maximum value of the nugget.}
 
-\item{\code{nug.est}}{Should the nugget be estimated?}
+    \item{\code{nug.est}}{Should the nugget be estimated?}
 
-\item{\code{nug}}{Value of the nugget, is estimated unless told otherwise}
+    \item{\code{nug}}{Value of the nugget, is estimated unless told otherwise}
 
-\item{\code{param.est}}{Should the kernel parameters be estimated?}
+    \item{\code{param.est}}{Should the kernel parameters be estimated?}
 
-\item{\code{verbose}}{0 means nothing printed, 1 prints some, 2 prints most.}
+    \item{\code{verbose}}{0 means nothing printed, 1 prints some, 2 prints most.}
 
-\item{\code{useGrad}}{Should grad be used?}
+    \item{\code{useGrad}}{Should grad be used?}
 
-\item{\code{useC}}{Should C code be used?}
+    \item{\code{useC}}{Should C code be used?}
 
-\item{\code{parallel}}{Should the code be run in parallel?}
+    \item{\code{parallel}}{Should the code be run in parallel?}
 
-\item{\code{parallel_cores}}{How many cores are there? By default it detects.}
+    \item{\code{parallel_cores}}{How many cores are there? By default it detects.}
 
-\item{\code{kernel}}{The kernel to determine the correlations.}
+    \item{\code{kernel}}{The kernel to determine the correlations.}
 
-\item{\code{trend}}{The trend.}
+    \item{\code{trend}}{The trend.}
 
-\item{\code{mu_hatX}}{Predicted trend value for each point in X.}
+    \item{\code{mu_hatX}}{Predicted trend value for each point in X.}
 
-\item{\code{s2_hat}}{Variance parameter estimate}
+    \item{\code{s2_hat}}{Variance parameter estimate}
 
-\item{\code{K}}{Covariance matrix}
+    \item{\code{K}}{Covariance matrix}
 
-\item{\code{Kchol}}{Cholesky factorization of K}
+    \item{\code{Kchol}}{Cholesky factorization of K}
 
-\item{\code{Kinv}}{Inverse of K}
+    \item{\code{Kinv}}{Inverse of K}
 
-\item{\code{Kinv_Z_minus_mu_hatX}}{K inverse times Z minus the predicted
+    \item{\code{Kinv_Z_minus_mu_hatX}}{K inverse times Z minus the predicted
 trend at X.}
 
-\item{\code{restarts}}{Number of optimization restarts to do when updating.}
+    \item{\code{restarts}}{Number of optimization restarts to do when updating.}
 
-\item{\code{normalize}}{Should the inputs be normalized?}
+    \item{\code{normalize}}{Should the inputs be normalized?}
 
-\item{\code{normalize_mean}}{If using normalize, the mean of each column.}
+    \item{\code{normalize_mean}}{If using normalize, the mean of each column.}
 
-\item{\code{normalize_sd}}{If using normalize, the standard
+    \item{\code{normalize_sd}}{If using normalize, the standard
 deviation of each column.}
 
-\item{\code{optimizer}}{What algorithm should be used to optimize the
+    \item{\code{optimizer}}{What algorithm should be used to optimize the
 parameters.}
 
-\item{\code{track_optim}}{Should it track the parameters evaluated
+    \item{\code{track_optim}}{Should it track the parameters evaluated
 while optimizing?}
 
-\item{\code{track_optim_inputs}}{If track_optim is TRUE,
+    \item{\code{track_optim_inputs}}{If track_optim is TRUE,
 this will keep a list of parameters evaluated.
 View them with plot_track_optim.}
 
-\item{\code{track_optim_dev}}{If track_optim is TRUE,
+    \item{\code{track_optim_dev}}{If track_optim is TRUE,
 this will keep a vector of the deviance values calculated
 while optimizing parameters.
 View them with plot_track_optim.}
 
-\item{\code{formula}}{Formula}
+    \item{\code{formula}}{Formula}
 
-\item{\code{convert_formula_data}}{List for storing data to convert data
+    \item{\code{convert_formula_data}}{List for storing data to convert data
 using the formula}
-}
-\if{html}{\out{</div>}}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-GauPro-new}{\code{GauPro_kernel_model$new()}}
-\item \href{#method-GauPro-fit}{\code{GauPro_kernel_model$fit()}}
-\item \href{#method-GauPro-update_K_and_estimates}{\code{GauPro_kernel_model$update_K_and_estimates()}}
-\item \href{#method-GauPro-predict}{\code{GauPro_kernel_model$predict()}}
-\item \href{#method-GauPro-pred}{\code{GauPro_kernel_model$pred()}}
-\item \href{#method-GauPro-pred_one_matrix}{\code{GauPro_kernel_model$pred_one_matrix()}}
-\item \href{#method-GauPro-pred_mean}{\code{GauPro_kernel_model$pred_mean()}}
-\item \href{#method-GauPro-pred_meanC}{\code{GauPro_kernel_model$pred_meanC()}}
-\item \href{#method-GauPro-pred_var}{\code{GauPro_kernel_model$pred_var()}}
-\item \href{#method-GauPro-pred_LOO}{\code{GauPro_kernel_model$pred_LOO()}}
-\item \href{#method-GauPro-pred_var_after_adding_points}{\code{GauPro_kernel_model$pred_var_after_adding_points()}}
-\item \href{#method-GauPro-pred_var_after_adding_points_sep}{\code{GauPro_kernel_model$pred_var_after_adding_points_sep()}}
-\item \href{#method-GauPro-pred_var_reduction}{\code{GauPro_kernel_model$pred_var_reduction()}}
-\item \href{#method-GauPro-pred_var_reductions}{\code{GauPro_kernel_model$pred_var_reductions()}}
-\item \href{#method-GauPro-plot}{\code{GauPro_kernel_model$plot()}}
-\item \href{#method-GauPro-cool1Dplot}{\code{GauPro_kernel_model$cool1Dplot()}}
-\item \href{#method-GauPro-plot1D}{\code{GauPro_kernel_model$plot1D()}}
-\item \href{#method-GauPro-plot2D}{\code{GauPro_kernel_model$plot2D()}}
-\item \href{#method-GauPro-plotmarginal}{\code{GauPro_kernel_model$plotmarginal()}}
-\item \href{#method-GauPro-plotmarginalrandom}{\code{GauPro_kernel_model$plotmarginalrandom()}}
-\item \href{#method-GauPro-plotkernel}{\code{GauPro_kernel_model$plotkernel()}}
-\item \href{#method-GauPro-plotLOO}{\code{GauPro_kernel_model$plotLOO()}}
-\item \href{#method-GauPro-plot_track_optim}{\code{GauPro_kernel_model$plot_track_optim()}}
-\item \href{#method-GauPro-loglikelihood}{\code{GauPro_kernel_model$loglikelihood()}}
-\item \href{#method-GauPro-AIC}{\code{GauPro_kernel_model$AIC()}}
-\item \href{#method-GauPro-get_optim_functions}{\code{GauPro_kernel_model$get_optim_functions()}}
-\item \href{#method-GauPro-param_optim_lower}{\code{GauPro_kernel_model$param_optim_lower()}}
-\item \href{#method-GauPro-param_optim_upper}{\code{GauPro_kernel_model$param_optim_upper()}}
-\item \href{#method-GauPro-param_optim_start}{\code{GauPro_kernel_model$param_optim_start()}}
-\item \href{#method-GauPro-param_optim_start0}{\code{GauPro_kernel_model$param_optim_start0()}}
-\item \href{#method-GauPro-param_optim_start_mat}{\code{GauPro_kernel_model$param_optim_start_mat()}}
-\item \href{#method-GauPro-optim}{\code{GauPro_kernel_model$optim()}}
-\item \href{#method-GauPro-optimRestart}{\code{GauPro_kernel_model$optimRestart()}}
-\item \href{#method-GauPro-update}{\code{GauPro_kernel_model$update()}}
-\item \href{#method-GauPro-update_fast}{\code{GauPro_kernel_model$update_fast()}}
-\item \href{#method-GauPro-update_params}{\code{GauPro_kernel_model$update_params()}}
-\item \href{#method-GauPro-update_data}{\code{GauPro_kernel_model$update_data()}}
-\item \href{#method-GauPro-update_corrparams}{\code{GauPro_kernel_model$update_corrparams()}}
-\item \href{#method-GauPro-update_nugget}{\code{GauPro_kernel_model$update_nugget()}}
-\item \href{#method-GauPro-deviance}{\code{GauPro_kernel_model$deviance()}}
-\item \href{#method-GauPro-deviance_grad}{\code{GauPro_kernel_model$deviance_grad()}}
-\item \href{#method-GauPro-deviance_fngr}{\code{GauPro_kernel_model$deviance_fngr()}}
-\item \href{#method-GauPro-grad}{\code{GauPro_kernel_model$grad()}}
-\item \href{#method-GauPro-grad_norm}{\code{GauPro_kernel_model$grad_norm()}}
-\item \href{#method-GauPro-grad_dist}{\code{GauPro_kernel_model$grad_dist()}}
-\item \href{#method-GauPro-grad_sample}{\code{GauPro_kernel_model$grad_sample()}}
-\item \href{#method-GauPro-grad_norm2_mean}{\code{GauPro_kernel_model$grad_norm2_mean()}}
-\item \href{#method-GauPro-grad_norm2_dist}{\code{GauPro_kernel_model$grad_norm2_dist()}}
-\item \href{#method-GauPro-grad_norm2_sample}{\code{GauPro_kernel_model$grad_norm2_sample()}}
-\item \href{#method-GauPro-hessian}{\code{GauPro_kernel_model$hessian()}}
-\item \href{#method-GauPro-gradpredvar}{\code{GauPro_kernel_model$gradpredvar()}}
-\item \href{#method-GauPro-sample}{\code{GauPro_kernel_model$sample()}}
-\item \href{#method-GauPro-optimize_fn}{\code{GauPro_kernel_model$optimize_fn()}}
-\item \href{#method-GauPro-EI}{\code{GauPro_kernel_model$EI()}}
-\item \href{#method-GauPro-maxEI}{\code{GauPro_kernel_model$maxEI()}}
-\item \href{#method-GauPro-maxqEI}{\code{GauPro_kernel_model$maxqEI()}}
-\item \href{#method-GauPro-KG}{\code{GauPro_kernel_model$KG()}}
-\item \href{#method-GauPro-AugmentedEI}{\code{GauPro_kernel_model$AugmentedEI()}}
-\item \href{#method-GauPro-CorrectedEI}{\code{GauPro_kernel_model$CorrectedEI()}}
-\item \href{#method-GauPro-importance}{\code{GauPro_kernel_model$importance()}}
-\item \href{#method-GauPro-print}{\code{GauPro_kernel_model$print()}}
-\item \href{#method-GauPro-summary}{\code{GauPro_kernel_model$summary()}}
-\item \href{#method-GauPro-clone}{\code{GauPro_kernel_model$clone()}}
-}
+  \itemize{
+    \item \href{#method-GauPro-initialize}{\code{GauPro$new()}}
+    \item \href{#method-GauPro-fit}{\code{GauPro$fit()}}
+    \item \href{#method-GauPro-update_K_and_estimates}{\code{GauPro$update_K_and_estimates()}}
+    \item \href{#method-GauPro-predict}{\code{GauPro$predict()}}
+    \item \href{#method-GauPro-pred}{\code{GauPro$pred()}}
+    \item \href{#method-GauPro-pred_one_matrix}{\code{GauPro$pred_one_matrix()}}
+    \item \href{#method-GauPro-pred_mean}{\code{GauPro$pred_mean()}}
+    \item \href{#method-GauPro-pred_meanC}{\code{GauPro$pred_meanC()}}
+    \item \href{#method-GauPro-pred_var}{\code{GauPro$pred_var()}}
+    \item \href{#method-GauPro-pred_LOO}{\code{GauPro$pred_LOO()}}
+    \item \href{#method-GauPro-pred_var_after_adding_points}{\code{GauPro$pred_var_after_adding_points()}}
+    \item \href{#method-GauPro-pred_var_after_adding_points_sep}{\code{GauPro$pred_var_after_adding_points_sep()}}
+    \item \href{#method-GauPro-pred_var_reduction}{\code{GauPro$pred_var_reduction()}}
+    \item \href{#method-GauPro-pred_var_reductions}{\code{GauPro$pred_var_reductions()}}
+    \item \href{#method-GauPro-plot}{\code{GauPro$plot()}}
+    \item \href{#method-GauPro-cool1Dplot}{\code{GauPro$cool1Dplot()}}
+    \item \href{#method-GauPro-plot1D}{\code{GauPro$plot1D()}}
+    \item \href{#method-GauPro-plot2D}{\code{GauPro$plot2D()}}
+    \item \href{#method-GauPro-plotmarginal}{\code{GauPro$plotmarginal()}}
+    \item \href{#method-GauPro-plotmarginalrandom}{\code{GauPro$plotmarginalrandom()}}
+    \item \href{#method-GauPro-plotkernel}{\code{GauPro$plotkernel()}}
+    \item \href{#method-GauPro-plotLOO}{\code{GauPro$plotLOO()}}
+    \item \href{#method-GauPro-plot_track_optim}{\code{GauPro$plot_track_optim()}}
+    \item \href{#method-GauPro-loglikelihood}{\code{GauPro$loglikelihood()}}
+    \item \href{#method-GauPro-AIC}{\code{GauPro$AIC()}}
+    \item \href{#method-GauPro-get_optim_functions}{\code{GauPro$get_optim_functions()}}
+    \item \href{#method-GauPro-param_optim_lower}{\code{GauPro$param_optim_lower()}}
+    \item \href{#method-GauPro-param_optim_upper}{\code{GauPro$param_optim_upper()}}
+    \item \href{#method-GauPro-param_optim_start}{\code{GauPro$param_optim_start()}}
+    \item \href{#method-GauPro-param_optim_start0}{\code{GauPro$param_optim_start0()}}
+    \item \href{#method-GauPro-param_optim_start_mat}{\code{GauPro$param_optim_start_mat()}}
+    \item \href{#method-GauPro-optim}{\code{GauPro$optim()}}
+    \item \href{#method-GauPro-optimRestart}{\code{GauPro$optimRestart()}}
+    \item \href{#method-GauPro-update}{\code{GauPro$update()}}
+    \item \href{#method-GauPro-update_fast}{\code{GauPro$update_fast()}}
+    \item \href{#method-GauPro-update_params}{\code{GauPro$update_params()}}
+    \item \href{#method-GauPro-update_data}{\code{GauPro$update_data()}}
+    \item \href{#method-GauPro-update_corrparams}{\code{GauPro$update_corrparams()}}
+    \item \href{#method-GauPro-update_nugget}{\code{GauPro$update_nugget()}}
+    \item \href{#method-GauPro-deviance}{\code{GauPro$deviance()}}
+    \item \href{#method-GauPro-deviance_grad}{\code{GauPro$deviance_grad()}}
+    \item \href{#method-GauPro-deviance_fngr}{\code{GauPro$deviance_fngr()}}
+    \item \href{#method-GauPro-grad}{\code{GauPro$grad()}}
+    \item \href{#method-GauPro-grad_norm}{\code{GauPro$grad_norm()}}
+    \item \href{#method-GauPro-grad_dist}{\code{GauPro$grad_dist()}}
+    \item \href{#method-GauPro-grad_sample}{\code{GauPro$grad_sample()}}
+    \item \href{#method-GauPro-grad_norm2_mean}{\code{GauPro$grad_norm2_mean()}}
+    \item \href{#method-GauPro-grad_norm2_dist}{\code{GauPro$grad_norm2_dist()}}
+    \item \href{#method-GauPro-grad_norm2_sample}{\code{GauPro$grad_norm2_sample()}}
+    \item \href{#method-GauPro-hessian}{\code{GauPro$hessian()}}
+    \item \href{#method-GauPro-gradpredvar}{\code{GauPro$gradpredvar()}}
+    \item \href{#method-GauPro-sample}{\code{GauPro$sample()}}
+    \item \href{#method-GauPro-optimize_fn}{\code{GauPro$optimize_fn()}}
+    \item \href{#method-GauPro-EI}{\code{GauPro$EI()}}
+    \item \href{#method-GauPro-maxEI}{\code{GauPro$maxEI()}}
+    \item \href{#method-GauPro-maxqEI}{\code{GauPro$maxqEI()}}
+    \item \href{#method-GauPro-KG}{\code{GauPro$KG()}}
+    \item \href{#method-GauPro-AugmentedEI}{\code{GauPro$AugmentedEI()}}
+    \item \href{#method-GauPro-CorrectedEI}{\code{GauPro$CorrectedEI()}}
+    \item \href{#method-GauPro-importance}{\code{GauPro$importance()}}
+    \item \href{#method-GauPro-print}{\code{GauPro$print()}}
+    \item \href{#method-GauPro-summary}{\code{GauPro$summary()}}
+    \item \href{#method-GauPro-clone}{\code{GauPro$clone()}}
+  }
 }
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-GauPro-new"></a>}}
-\if{latex}{\out{\hypertarget{method-GauPro-new}{}}}
-\subsection{Method \code{new()}}{
-Create kernel_model object
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$new(
+\if{html}{\out{<a id="method-GauPro-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-GauPro-initialize}{}}}
+\subsection{\code{GauPro$new()}}{
+  Create kernel_model object
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$new(
   X,
   Z,
   kernel,
@@ -228,371 +229,357 @@ Create kernel_model object
   formula,
   data,
   ...
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{X}}{Matrix whose rows are the input points}
-
-\item{\code{Z}}{Output points corresponding to X}
-
-\item{\code{kernel}}{The kernel to use. E.g., Gaussian$new().}
-
-\item{\code{trend}}{Trend to use. E.g., trend_constant$new().}
-
-\item{\code{verbose}}{Amount of stuff to print. 0 is little, 2 is a lot.}
-
-\item{\code{useC}}{Should C code be used when possible? Should be faster.}
-
-\item{\code{useGrad}}{Should the gradient be used?}
-
-\item{\code{parallel}}{Should code be run in parallel? Make optimization
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{X}}{Matrix whose rows are the input points}
+      \item{\code{Z}}{Output points corresponding to X}
+      \item{\code{kernel}}{The kernel to use. E.g., Gaussian$new().}
+      \item{\code{trend}}{Trend to use. E.g., trend_constant$new().}
+      \item{\code{verbose}}{Amount of stuff to print. 0 is little, 2 is a lot.}
+      \item{\code{useC}}{Should C code be used when possible? Should be faster.}
+      \item{\code{useGrad}}{Should the gradient be used?}
+      \item{\code{parallel}}{Should code be run in parallel? Make optimization
 faster but uses more computer resources.}
-
-\item{\code{parallel_cores}}{When using parallel, how many cores should
+      \item{\code{parallel_cores}}{When using parallel, how many cores should
 be used?}
-
-\item{\code{nug}}{Value for the nugget. The starting value if estimating it.}
-
-\item{\code{nug.min}}{Minimum allowable value for the nugget.}
-
-\item{\code{nug.max}}{Maximum allowable value for the nugget.}
-
-\item{\code{nug.est}}{Should the nugget be estimated?}
-
-\item{\code{param.est}}{Should the kernel parameters be estimated?}
-
-\item{\code{restarts}}{How many optimization restarts should be used when
+      \item{\code{nug}}{Value for the nugget. The starting value if estimating it.}
+      \item{\code{nug.min}}{Minimum allowable value for the nugget.}
+      \item{\code{nug.max}}{Maximum allowable value for the nugget.}
+      \item{\code{nug.est}}{Should the nugget be estimated?}
+      \item{\code{param.est}}{Should the kernel parameters be estimated?}
+      \item{\code{restarts}}{How many optimization restarts should be used when
 estimating parameters?}
-
-\item{\code{normalize}}{Should the data be normalized?}
-
-\item{\code{optimizer}}{What algorithm should be used to optimize the
+      \item{\code{normalize}}{Should the data be normalized?}
+      \item{\code{optimizer}}{What algorithm should be used to optimize the
 parameters.}
-
-\item{\code{track_optim}}{Should it track the parameters evaluated
+      \item{\code{track_optim}}{Should it track the parameters evaluated
 while optimizing?}
-
-\item{\code{formula}}{Formula for the data if giving in a data frame.}
-
-\item{\code{data}}{Data frame of data. Use in conjunction with formula.}
-
-\item{\code{...}}{Not used}
+      \item{\code{formula}}{Formula for the data if giving in a data frame.}
+      \item{\code{data}}{Data frame of data. Use in conjunction with formula.}
+      \item{\code{...}}{Not used}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
-}
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-fit"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-fit}{}}}
-\subsection{Method \code{fit()}}{
-Fit model
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$fit(X, Z)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$fit()}}{
+  Fit model
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$fit(X, Z)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{X}}{Inputs}
+      \item{\code{Z}}{Outputs}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{X}}{Inputs}
-
-\item{\code{Z}}{Outputs}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-update_K_and_estimates"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-update_K_and_estimates}{}}}
-\subsection{Method \code{update_K_and_estimates()}}{
-Update covariance matrix and estimates
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$update_K_and_estimates()}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$update_K_and_estimates()}}{
+  Update covariance matrix and estimates
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$update_K_and_estimates()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-predict"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-predict}{}}}
-\subsection{Method \code{predict()}}{
-Predict for a matrix of points
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$predict(
+\subsection{\code{GauPro$predict()}}{
+  Predict for a matrix of points
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$predict(
   XX,
   se.fit = F,
   covmat = F,
   split_speed = F,
   mean_dist = FALSE,
   return_df = TRUE
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{XX}}{points to predict at}
-
-\item{\code{se.fit}}{Should standard error be returned?}
-
-\item{\code{covmat}}{Should covariance matrix be returned?}
-
-\item{\code{split_speed}}{Should the matrix be split for faster predictions?}
-
-\item{\code{mean_dist}}{Should the error be for the distribution of the mean?}
-
-\item{\code{return_df}}{When returning se.fit, should it be returned in
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{XX}}{points to predict at}
+      \item{\code{se.fit}}{Should standard error be returned?}
+      \item{\code{covmat}}{Should covariance matrix be returned?}
+      \item{\code{split_speed}}{Should the matrix be split for faster predictions?}
+      \item{\code{mean_dist}}{Should the error be for the distribution of the mean?}
+      \item{\code{return_df}}{When returning se.fit, should it be returned in
 a data frame? Otherwise it will be a list, which is faster.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
-}
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-pred"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-pred}{}}}
-\subsection{Method \code{pred()}}{
-Predict for a matrix of points
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$pred(
+\subsection{\code{GauPro$pred()}}{
+  Predict for a matrix of points
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$pred(
   XX,
   se.fit = F,
   covmat = F,
   split_speed = F,
   mean_dist = FALSE,
   return_df = TRUE
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{XX}}{points to predict at}
-
-\item{\code{se.fit}}{Should standard error be returned?}
-
-\item{\code{covmat}}{Should covariance matrix be returned?}
-
-\item{\code{split_speed}}{Should the matrix be split for faster predictions?}
-
-\item{\code{mean_dist}}{Should the error be for the distribution of the mean?}
-
-\item{\code{return_df}}{When returning se.fit, should it be returned in
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{XX}}{points to predict at}
+      \item{\code{se.fit}}{Should standard error be returned?}
+      \item{\code{covmat}}{Should covariance matrix be returned?}
+      \item{\code{split_speed}}{Should the matrix be split for faster predictions?}
+      \item{\code{mean_dist}}{Should the error be for the distribution of the mean?}
+      \item{\code{return_df}}{When returning se.fit, should it be returned in
 a data frame? Otherwise it will be a list, which is faster.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
-}
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-pred_one_matrix"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-pred_one_matrix}{}}}
-\subsection{Method \code{pred_one_matrix()}}{
-Predict for a matrix of points
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$pred_one_matrix(
+\subsection{\code{GauPro$pred_one_matrix()}}{
+  Predict for a matrix of points
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$pred_one_matrix(
   XX,
   se.fit = F,
   covmat = F,
   return_df = FALSE,
   mean_dist = FALSE
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{XX}}{points to predict at}
-
-\item{\code{se.fit}}{Should standard error be returned?}
-
-\item{\code{covmat}}{Should covariance matrix be returned?}
-
-\item{\code{return_df}}{When returning se.fit, should it be returned in
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{XX}}{points to predict at}
+      \item{\code{se.fit}}{Should standard error be returned?}
+      \item{\code{covmat}}{Should covariance matrix be returned?}
+      \item{\code{return_df}}{When returning se.fit, should it be returned in
 a data frame? Otherwise it will be a list, which is faster.}
+      \item{\code{mean_dist}}{Should the error be for the distribution of the mean?}
+    }
+    \if{html}{\out{</div>}}
+  }
+}
 
-\item{\code{mean_dist}}{Should the error be for the distribution of the mean?}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-pred_mean"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-pred_mean}{}}}
-\subsection{Method \code{pred_mean()}}{
-Predict mean
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$pred_mean(XX, kx.xx)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$pred_mean()}}{
+  Predict mean
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$pred_mean(XX, kx.xx)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{XX}}{points to predict at}
+      \item{\code{kx.xx}}{Covariance of X with XX}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{XX}}{points to predict at}
-
-\item{\code{kx.xx}}{Covariance of X with XX}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-pred_meanC"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-pred_meanC}{}}}
-\subsection{Method \code{pred_meanC()}}{
-Predict mean using C
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$pred_meanC(XX, kx.xx)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$pred_meanC()}}{
+  Predict mean using C
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$pred_meanC(XX, kx.xx)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{XX}}{points to predict at}
+      \item{\code{kx.xx}}{Covariance of X with XX}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{XX}}{points to predict at}
-
-\item{\code{kx.xx}}{Covariance of X with XX}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-pred_var"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-pred_var}{}}}
-\subsection{Method \code{pred_var()}}{
-Predict variance
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$pred_var(XX, kxx, kx.xx, covmat = F)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$pred_var()}}{
+  Predict variance
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$pred_var(XX, kxx, kx.xx, covmat = F)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{XX}}{points to predict at}
+      \item{\code{kxx}}{Covariance of XX with itself}
+      \item{\code{kx.xx}}{Covariance of X with XX}
+      \item{\code{covmat}}{Should the covariance matrix be returned?}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{XX}}{points to predict at}
-
-\item{\code{kxx}}{Covariance of XX with itself}
-
-\item{\code{kx.xx}}{Covariance of X with XX}
-
-\item{\code{covmat}}{Should the covariance matrix be returned?}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-pred_LOO"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-pred_LOO}{}}}
-\subsection{Method \code{pred_LOO()}}{
-leave one out predictions
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$pred_LOO(se.fit = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$pred_LOO()}}{
+  leave one out predictions
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$pred_LOO(se.fit = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{se.fit}}{Should standard errors be included?}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{se.fit}}{Should standard errors be included?}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-pred_var_after_adding_points"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-pred_var_after_adding_points}{}}}
-\subsection{Method \code{pred_var_after_adding_points()}}{
-Predict variance after adding points
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$pred_var_after_adding_points(add_points, pred_points)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$pred_var_after_adding_points()}}{
+  Predict variance after adding points
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$pred_var_after_adding_points(add_points, pred_points)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{add_points}}{Points to add}
+      \item{\code{pred_points}}{Points to predict at}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{add_points}}{Points to add}
-
-\item{\code{pred_points}}{Points to predict at}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-pred_var_after_adding_points_sep"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-pred_var_after_adding_points_sep}{}}}
-\subsection{Method \code{pred_var_after_adding_points_sep()}}{
-Predict variance reductions after adding each point separately
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$pred_var_after_adding_points_sep(add_points, pred_points)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$pred_var_after_adding_points_sep()}}{
+  Predict variance reductions after adding each point separately
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$pred_var_after_adding_points_sep(add_points, pred_points)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{add_points}}{Points to add}
+      \item{\code{pred_points}}{Points to predict at}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{add_points}}{Points to add}
-
-\item{\code{pred_points}}{Points to predict at}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-pred_var_reduction"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-pred_var_reduction}{}}}
-\subsection{Method \code{pred_var_reduction()}}{
-Predict variance reduction for a single point
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$pred_var_reduction(add_point, pred_points)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$pred_var_reduction()}}{
+  Predict variance reduction for a single point
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$pred_var_reduction(add_point, pred_points)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{add_point}}{Point to add}
+      \item{\code{pred_points}}{Points to predict at}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{add_point}}{Point to add}
-
-\item{\code{pred_points}}{Points to predict at}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-pred_var_reductions"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-pred_var_reductions}{}}}
-\subsection{Method \code{pred_var_reductions()}}{
-Predict variance reductions
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$pred_var_reductions(add_points, pred_points)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$pred_var_reductions()}}{
+  Predict variance reductions
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$pred_var_reductions(add_points, pred_points)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{add_points}}{Points to add}
+      \item{\code{pred_points}}{Points to predict at}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{add_points}}{Points to add}
-
-\item{\code{pred_points}}{Points to predict at}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-plot"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-plot}{}}}
-\subsection{Method \code{plot()}}{
-Plot the object
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$plot(...)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$plot()}}{
+  Plot the object
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$plot(...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{...}}{Parameters passed to cool1Dplot(), plot2D(), or plotmarginal()}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{...}}{Parameters passed to cool1Dplot(), plot2D(), or plotmarginal()}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-cool1Dplot"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-cool1Dplot}{}}}
-\subsection{Method \code{cool1Dplot()}}{
-Make cool 1D plot
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$cool1Dplot(
+\subsection{\code{GauPro$cool1Dplot()}}{
+  Make cool 1D plot
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$cool1Dplot(
   n2 = 20,
   nn = 201,
   col2 = "green",
@@ -603,42 +590,35 @@ Make cool 1D plot
   ymin = NULL,
   ymax = NULL,
   gg = TRUE
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{n2}}{Number of things to plot}
+      \item{\code{nn}}{Number of things to plot}
+      \item{\code{col2}}{color}
+      \item{\code{xlab}}{x label}
+      \item{\code{ylab}}{y label}
+      \item{\code{xmin}}{xmin}
+      \item{\code{xmax}}{xmax}
+      \item{\code{ymin}}{ymin}
+      \item{\code{ymax}}{ymax}
+      \item{\code{gg}}{Should ggplot2 be used to make plot?}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{n2}}{Number of things to plot}
-
-\item{\code{nn}}{Number of things to plot}
-
-\item{\code{col2}}{color}
-
-\item{\code{xlab}}{x label}
-
-\item{\code{ylab}}{y label}
-
-\item{\code{xmin}}{xmin}
-
-\item{\code{xmax}}{xmax}
-
-\item{\code{ymin}}{ymin}
-
-\item{\code{ymax}}{ymax}
-
-\item{\code{gg}}{Should ggplot2 be used to make plot?}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-plot1D"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-plot1D}{}}}
-\subsection{Method \code{plot1D()}}{
-Make 1D plot
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$plot1D(
+\subsection{\code{GauPro$plot1D()}}{
+  Make 1D plot
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$plot1D(
   n2 = 20,
   nn = 201,
   col2 = 2,
@@ -650,335 +630,336 @@ Make 1D plot
   ymin = NULL,
   ymax = NULL,
   gg = TRUE
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{n2}}{Number of things to plot}
+      \item{\code{nn}}{Number of things to plot}
+      \item{\code{col2}}{Color of the prediction interval}
+      \item{\code{col3}}{Color of the interval for the mean}
+      \item{\code{xlab}}{x label}
+      \item{\code{ylab}}{y label}
+      \item{\code{xmin}}{xmin}
+      \item{\code{xmax}}{xmax}
+      \item{\code{ymin}}{ymin}
+      \item{\code{ymax}}{ymax}
+      \item{\code{gg}}{Should ggplot2 be used to make plot?}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{n2}}{Number of things to plot}
-
-\item{\code{nn}}{Number of things to plot}
-
-\item{\code{col2}}{Color of the prediction interval}
-
-\item{\code{col3}}{Color of the interval for the mean}
-
-\item{\code{xlab}}{x label}
-
-\item{\code{ylab}}{y label}
-
-\item{\code{xmin}}{xmin}
-
-\item{\code{xmax}}{xmax}
-
-\item{\code{ymin}}{ymin}
-
-\item{\code{ymax}}{ymax}
-
-\item{\code{gg}}{Should ggplot2 be used to make plot?}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-plot2D"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-plot2D}{}}}
-\subsection{Method \code{plot2D()}}{
-Make 2D plot
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$plot2D(se = FALSE, mean = TRUE, horizontal = TRUE, n = 50)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{se}}{Should the standard error of prediction be plotted?}
-
-\item{\code{mean}}{Should the mean be plotted?}
-
-\item{\code{horizontal}}{If plotting mean and se, should they be next to each
+\subsection{\code{GauPro$plot2D()}}{
+  Make 2D plot
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$plot2D(se = FALSE, mean = TRUE, horizontal = TRUE, n = 50)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{se}}{Should the standard error of prediction be plotted?}
+      \item{\code{mean}}{Should the mean be plotted?}
+      \item{\code{horizontal}}{If plotting mean and se, should they be next to each
 other?}
+      \item{\code{n}}{Number of points along each dimension}
+    }
+    \if{html}{\out{</div>}}
+  }
+}
 
-\item{\code{n}}{Number of points along each dimension}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-plotmarginal"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-plotmarginal}{}}}
-\subsection{Method \code{plotmarginal()}}{
-Plot marginal. For each input, hold all others at a constant
+\subsection{\code{GauPro$plotmarginal()}}{
+  Plot marginal. For each input, hold all others at a constant
 value and adjust it along it's range to see how the prediction changes.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$plotmarginal(npt = 5, ncol = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{npt}}{Number of lines to make. Each line represents changing a
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$plotmarginal(npt = 5, ncol = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{npt}}{Number of lines to make. Each line represents changing a
 single variable while holding the others at the same values.}
+      \item{\code{ncol}}{Number of columnsfor the plot}
+    }
+    \if{html}{\out{</div>}}
+  }
+}
 
-\item{\code{ncol}}{Number of columnsfor the plot}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-plotmarginalrandom"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-plotmarginalrandom}{}}}
-\subsection{Method \code{plotmarginalrandom()}}{
-Plot marginal prediction for random sample of inputs
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$plotmarginalrandom(npt = 100, ncol = NULL)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$plotmarginalrandom()}}{
+  Plot marginal prediction for random sample of inputs
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$plotmarginalrandom(npt = 100, ncol = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{npt}}{Number of random points to evaluate}
+      \item{\code{ncol}}{Number of columns in the plot}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{npt}}{Number of random points to evaluate}
-
-\item{\code{ncol}}{Number of columns in the plot}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-plotkernel"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-plotkernel}{}}}
-\subsection{Method \code{plotkernel()}}{
-Plot the kernel
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$plotkernel(X = self$X)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$plotkernel()}}{
+  Plot the kernel
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$plotkernel(X = self$X)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{X}}{X matrix for kernel plot}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{X}}{X matrix for kernel plot}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-plotLOO"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-plotLOO}{}}}
-\subsection{Method \code{plotLOO()}}{
-Plot leave one out predictions for design points
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$plotLOO()}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$plotLOO()}}{
+  Plot leave one out predictions for design points
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$plotLOO()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-plot_track_optim"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-plot_track_optim}{}}}
-\subsection{Method \code{plot_track_optim()}}{
-If track_optim, this will plot the parameters
+\subsection{\code{GauPro$plot_track_optim()}}{
+  If track_optim, this will plot the parameters
 in the order they were evaluated.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$plot_track_optim(minindex = NULL)}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$plot_track_optim(minindex = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{minindex}}{Minimum index to plot.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{minindex}}{Minimum index to plot.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-loglikelihood"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-loglikelihood}{}}}
-\subsection{Method \code{loglikelihood()}}{
-Calculate loglikelihood of Z given parameters
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$loglikelihood(
-  mu = self$mu_hatX,
-  s2 = self$s2_hat,
-  Z = self$Z
-)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$loglikelihood()}}{
+  Calculate loglikelihood of Z given parameters
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$loglikelihood(mu = self$mu_hatX, s2 = self$s2_hat, Z = self$Z)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{mu}}{Mean parameters}
+      \item{\code{s2}}{Variance parameter}
+      \item{\code{Z}}{Z values}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{mu}}{Mean parameters}
-
-\item{\code{s2}}{Variance parameter}
-
-\item{\code{Z}}{Z values}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-AIC"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-AIC}{}}}
-\subsection{Method \code{AIC()}}{
-AIC (Akaike information criterion)
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$AIC()}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$AIC()}}{
+  AIC (Akaike information criterion)
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$AIC()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-get_optim_functions"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-get_optim_functions}{}}}
-\subsection{Method \code{get_optim_functions()}}{
-Get optimization functions
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$get_optim_functions(param_update, nug.update)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$get_optim_functions()}}{
+  Get optimization functions
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$get_optim_functions(param_update, nug.update)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{param_update}}{Should parameters be updated?}
+      \item{\code{nug.update}}{Should nugget be updated?}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{param_update}}{Should parameters be updated?}
-
-\item{\code{nug.update}}{Should nugget be updated?}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-param_optim_lower"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-param_optim_lower}{}}}
-\subsection{Method \code{param_optim_lower()}}{
-Lower bounds of parameters for optimization
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$param_optim_lower(nug.update)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$param_optim_lower()}}{
+  Lower bounds of parameters for optimization
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$param_optim_lower(nug.update)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{nug.update}}{Is the nugget being updated?}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{nug.update}}{Is the nugget being updated?}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-param_optim_upper"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-param_optim_upper}{}}}
-\subsection{Method \code{param_optim_upper()}}{
-Upper bounds of parameters for optimization
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$param_optim_upper(nug.update)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$param_optim_upper()}}{
+  Upper bounds of parameters for optimization
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$param_optim_upper(nug.update)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{nug.update}}{Is the nugget being updated?}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{nug.update}}{Is the nugget being updated?}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-param_optim_start"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-param_optim_start}{}}}
-\subsection{Method \code{param_optim_start()}}{
-Starting point for parameters for optimization
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$param_optim_start(nug.update, jitter)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$param_optim_start()}}{
+  Starting point for parameters for optimization
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$param_optim_start(nug.update, jitter)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{nug.update}}{Is nugget being updated?}
+      \item{\code{jitter}}{Should there be a jitter?}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{nug.update}}{Is nugget being updated?}
-
-\item{\code{jitter}}{Should there be a jitter?}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-param_optim_start0"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-param_optim_start0}{}}}
-\subsection{Method \code{param_optim_start0()}}{
-Starting point for parameters for optimization
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$param_optim_start0(nug.update, jitter)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$param_optim_start0()}}{
+  Starting point for parameters for optimization
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$param_optim_start0(nug.update, jitter)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{nug.update}}{Is nugget being updated?}
+      \item{\code{jitter}}{Should there be a jitter?}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{nug.update}}{Is nugget being updated?}
-
-\item{\code{jitter}}{Should there be a jitter?}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-param_optim_start_mat"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-param_optim_start_mat}{}}}
-\subsection{Method \code{param_optim_start_mat()}}{
-Get matrix for starting points of optimization
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$param_optim_start_mat(restarts, nug.update, l)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$param_optim_start_mat()}}{
+  Get matrix for starting points of optimization
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$param_optim_start_mat(restarts, nug.update, l)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{restarts}}{Number of restarts to use}
+      \item{\code{nug.update}}{Is nugget being updated?}
+      \item{\code{l}}{Not used}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{restarts}}{Number of restarts to use}
-
-\item{\code{nug.update}}{Is nugget being updated?}
-
-\item{\code{l}}{Not used}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-optim"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-optim}{}}}
-\subsection{Method \code{optim()}}{
-Optimize parameters
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$optim(
+\subsection{\code{GauPro$optim()}}{
+  Optimize parameters
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$optim(
   restarts = self$restarts,
   n0 = 5 * self$D,
   param_update = T,
   nug.update = self$nug.est,
   parallel = self$parallel,
   parallel_cores = self$parallel_cores
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{restarts}}{Number of restarts to do}
-
-\item{\code{n0}}{This many starting parameters are chosen and evaluated.
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{restarts}}{Number of restarts to do}
+      \item{\code{n0}}{This many starting parameters are chosen and evaluated.
 The best ones are used as the starting points for optimization.}
-
-\item{\code{param_update}}{Should parameters be updated?}
-
-\item{\code{nug.update}}{Should nugget be updated?}
-
-\item{\code{parallel}}{Should restarts be done in parallel?}
-
-\item{\code{parallel_cores}}{If running parallel, how many cores should be used?}
+      \item{\code{param_update}}{Should parameters be updated?}
+      \item{\code{nug.update}}{Should nugget be updated?}
+      \item{\code{parallel}}{Should restarts be done in parallel?}
+      \item{\code{parallel_cores}}{If running parallel, how many cores should be used?}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
-}
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-optimRestart"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-optimRestart}{}}}
-\subsection{Method \code{optimRestart()}}{
-Run a single optimization restart.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$optimRestart(
+\subsection{\code{GauPro$optimRestart()}}{
+  Run a single optimization restart.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$optimRestart(
   start.par,
   start.par0,
   param_update,
@@ -990,46 +971,38 @@ Run a single optimization restart.
   upper,
   jit = T,
   start.par.i
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{start.par}}{Starting parameters}
-
-\item{\code{start.par0}}{Starting parameters}
-
-\item{\code{param_update}}{Should parameters be updated?}
-
-\item{\code{nug.update}}{Should nugget be updated?}
-
-\item{\code{optim.func}}{Function to optimize.}
-
-\item{\code{optim.grad}}{Gradient of function to optimize.}
-
-\item{\code{optim.fngr}}{Function that returns the function value
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{start.par}}{Starting parameters}
+      \item{\code{start.par0}}{Starting parameters}
+      \item{\code{param_update}}{Should parameters be updated?}
+      \item{\code{nug.update}}{Should nugget be updated?}
+      \item{\code{optim.func}}{Function to optimize.}
+      \item{\code{optim.grad}}{Gradient of function to optimize.}
+      \item{\code{optim.fngr}}{Function that returns the function value
 and its gradient.}
-
-\item{\code{lower}}{Lower bounds for optimization}
-
-\item{\code{upper}}{Upper bounds for optimization}
-
-\item{\code{jit}}{Is jitter being used?}
-
-\item{\code{start.par.i}}{Starting parameters for this restart}
+      \item{\code{lower}}{Lower bounds for optimization}
+      \item{\code{upper}}{Upper bounds for optimization}
+      \item{\code{jit}}{Is jitter being used?}
+      \item{\code{start.par.i}}{Starting parameters for this restart}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
-}
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-update"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-update}{}}}
-\subsection{Method \code{update()}}{
-Update the model. Should only give in
+\subsection{\code{GauPro$update()}}{
+  Update the model. Should only give in
 (Xnew and Znew) or (Xall and Zall).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$update(
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$update(
   Xnew = NULL,
   Znew = NULL,
   Xall = NULL,
@@ -1038,168 +1011,157 @@ Update the model. Should only give in
   param_update = self$param.est,
   nug.update = self$nug.est,
   no_update = FALSE
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{Xnew}}{New X values to add.}
+      \item{\code{Znew}}{New Z values to add.}
+      \item{\code{Xall}}{All X values to be used. Will replace existing X.}
+      \item{\code{Zall}}{All Z values to be used. Will replace existing Z.}
+      \item{\code{restarts}}{Number of optimization restarts.}
+      \item{\code{param_update}}{Are the parameters being updated?}
+      \item{\code{nug.update}}{Is the nugget being updated?}
+      \item{\code{no_update}}{Are no parameters being updated?}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{Xnew}}{New X values to add.}
-
-\item{\code{Znew}}{New Z values to add.}
-
-\item{\code{Xall}}{All X values to be used. Will replace existing X.}
-
-\item{\code{Zall}}{All Z values to be used. Will replace existing Z.}
-
-\item{\code{restarts}}{Number of optimization restarts.}
-
-\item{\code{param_update}}{Are the parameters being updated?}
-
-\item{\code{nug.update}}{Is the nugget being updated?}
-
-\item{\code{no_update}}{Are no parameters being updated?}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-update_fast"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-update_fast}{}}}
-\subsection{Method \code{update_fast()}}{
-Fast update when adding new data.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$update_fast(Xnew = NULL, Znew = NULL)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$update_fast()}}{
+  Fast update when adding new data.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$update_fast(Xnew = NULL, Znew = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{Xnew}}{New X values to add.}
+      \item{\code{Znew}}{New Z values to add.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{Xnew}}{New X values to add.}
-
-\item{\code{Znew}}{New Z values to add.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-update_params"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-update_params}{}}}
-\subsection{Method \code{update_params()}}{
-Update the parameters.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$update_params(..., nug.update)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$update_params()}}{
+  Update the parameters.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$update_params(..., nug.update)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{...}}{Passed to optim.}
+      \item{\code{nug.update}}{Is the nugget being updated?}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{...}}{Passed to optim.}
-
-\item{\code{nug.update}}{Is the nugget being updated?}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-update_data"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-update_data}{}}}
-\subsection{Method \code{update_data()}}{
-Update the data. Should only give in
+\subsection{\code{GauPro$update_data()}}{
+  Update the data. Should only give in
 (Xnew and Znew) or (Xall and Zall).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$update_data(
-  Xnew = NULL,
-  Znew = NULL,
-  Xall = NULL,
-  Zall = NULL
-)}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$update_data(Xnew = NULL, Znew = NULL, Xall = NULL, Zall = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{Xnew}}{New X values to add.}
+      \item{\code{Znew}}{New Z values to add.}
+      \item{\code{Xall}}{All X values to be used. Will replace existing X.}
+      \item{\code{Zall}}{All Z values to be used. Will replace existing Z.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{Xnew}}{New X values to add.}
-
-\item{\code{Znew}}{New Z values to add.}
-
-\item{\code{Xall}}{All X values to be used. Will replace existing X.}
-
-\item{\code{Zall}}{All Z values to be used. Will replace existing Z.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-update_corrparams"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-update_corrparams}{}}}
-\subsection{Method \code{update_corrparams()}}{
-Update correlation parameters. Not the nugget.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$update_corrparams(...)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$update_corrparams()}}{
+  Update correlation parameters. Not the nugget.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$update_corrparams(...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{...}}{Passed to self$update()}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{...}}{Passed to self$update()}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-update_nugget"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-update_nugget}{}}}
-\subsection{Method \code{update_nugget()}}{
-Update nugget Not the correlation parameters.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$update_nugget(...)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$update_nugget()}}{
+  Update nugget Not the correlation parameters.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$update_nugget(...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{...}}{Passed to self$update()}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{...}}{Passed to self$update()}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-deviance"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-deviance}{}}}
-\subsection{Method \code{deviance()}}{
-Calculate the deviance. The deviance is -2 times the
+\subsection{\code{GauPro$deviance()}}{
+  Calculate the deviance. The deviance is -2 times the
 loglikelihood, excluding the constant term.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$deviance(
-  params = NULL,
-  nug = self$nug,
-  nuglog,
-  trend_params = NULL
-)}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$deviance(params = NULL, nug = self$nug, nuglog, trend_params = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{params}}{Kernel parameters}
+      \item{\code{nug}}{Nugget}
+      \item{\code{nuglog}}{Log of nugget. Only give in nug or nuglog.}
+      \item{\code{trend_params}}{Parameters for the trend.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{params}}{Kernel parameters}
-
-\item{\code{nug}}{Nugget}
-
-\item{\code{nuglog}}{Log of nugget. Only give in nug or nuglog.}
-
-\item{\code{trend_params}}{Parameters for the trend.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-deviance_grad"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-deviance_grad}{}}}
-\subsection{Method \code{deviance_grad()}}{
-Calculate the gradient of the deviance.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$deviance_grad(
+\subsection{\code{GauPro$deviance_grad()}}{
+  Calculate the gradient of the deviance.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$deviance_grad(
   params = NULL,
   kernel_update = TRUE,
   X = self$X,
@@ -1208,41 +1170,36 @@ Calculate the gradient of the deviance.
   nuglog,
   trend_params = NULL,
   trend_update = TRUE
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{params}}{Kernel parameters}
-
-\item{\code{kernel_update}}{Is the kernel being updated? If yes,
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{params}}{Kernel parameters}
+      \item{\code{kernel_update}}{Is the kernel being updated? If yes,
 it's part of the gradient.}
-
-\item{\code{X}}{Input matrix}
-
-\item{\code{nug}}{Nugget}
-
-\item{\code{nug.update}}{Is the nugget being updated? If yes,
+      \item{\code{X}}{Input matrix}
+      \item{\code{nug}}{Nugget}
+      \item{\code{nug.update}}{Is the nugget being updated? If yes,
 it's part of the gradient.}
-
-\item{\code{nuglog}}{Log of the nugget.}
-
-\item{\code{trend_params}}{Trend parameters}
-
-\item{\code{trend_update}}{Is the trend being updated? If yes,
+      \item{\code{nuglog}}{Log of the nugget.}
+      \item{\code{trend_params}}{Trend parameters}
+      \item{\code{trend_update}}{Is the trend being updated? If yes,
 it's part of the gradient.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
-}
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-deviance_fngr"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-deviance_fngr}{}}}
-\subsection{Method \code{deviance_fngr()}}{
-Calculate the deviance along with its gradient.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$deviance_fngr(
+\subsection{\code{GauPro$deviance_fngr()}}{
+  Calculate the deviance along with its gradient.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$deviance_fngr(
   params = NULL,
   kernel_update = TRUE,
   X = self$X,
@@ -1251,227 +1208,236 @@ Calculate the deviance along with its gradient.
   nuglog,
   trend_params = NULL,
   trend_update = TRUE
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{params}}{Kernel parameters}
-
-\item{\code{kernel_update}}{Is the kernel being updated? If yes,
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{params}}{Kernel parameters}
+      \item{\code{kernel_update}}{Is the kernel being updated? If yes,
 it's part of the gradient.}
-
-\item{\code{X}}{Input matrix}
-
-\item{\code{nug}}{Nugget}
-
-\item{\code{nug.update}}{Is the nugget being updated? If yes,
+      \item{\code{X}}{Input matrix}
+      \item{\code{nug}}{Nugget}
+      \item{\code{nug.update}}{Is the nugget being updated? If yes,
 it's part of the gradient.}
-
-\item{\code{nuglog}}{Log of the nugget.}
-
-\item{\code{trend_params}}{Trend parameters}
-
-\item{\code{trend_update}}{Is the trend being updated? If yes,
+      \item{\code{nuglog}}{Log of the nugget.}
+      \item{\code{trend_params}}{Trend parameters}
+      \item{\code{trend_update}}{Is the trend being updated? If yes,
 it's part of the gradient.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
-}
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-grad"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-grad}{}}}
-\subsection{Method \code{grad()}}{
-Calculate gradient
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$grad(XX, X = self$X, Z = self$Z)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$grad()}}{
+  Calculate gradient
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$grad(XX, X = self$X, Z = self$Z)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{XX}}{points to calculate at}
+      \item{\code{X}}{X points}
+      \item{\code{Z}}{output points}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{XX}}{points to calculate at}
-
-\item{\code{X}}{X points}
-
-\item{\code{Z}}{output points}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-grad_norm"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-grad_norm}{}}}
-\subsection{Method \code{grad_norm()}}{
-Calculate norm of gradient
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$grad_norm(XX)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$grad_norm()}}{
+  Calculate norm of gradient
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$grad_norm(XX)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{XX}}{points to calculate at}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{XX}}{points to calculate at}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-grad_dist"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-grad_dist}{}}}
-\subsection{Method \code{grad_dist()}}{
-Calculate distribution of gradient
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$grad_dist(XX)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$grad_dist()}}{
+  Calculate distribution of gradient
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$grad_dist(XX)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{XX}}{points to calculate at}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{XX}}{points to calculate at}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-grad_sample"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-grad_sample}{}}}
-\subsection{Method \code{grad_sample()}}{
-Sample gradient at points
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$grad_sample(XX, n)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$grad_sample()}}{
+  Sample gradient at points
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$grad_sample(XX, n)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{XX}}{points to calculate at}
+      \item{\code{n}}{Number of samples}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{XX}}{points to calculate at}
-
-\item{\code{n}}{Number of samples}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-grad_norm2_mean"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-grad_norm2_mean}{}}}
-\subsection{Method \code{grad_norm2_mean()}}{
-Calculate mean of gradient norm squared
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$grad_norm2_mean(XX)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$grad_norm2_mean()}}{
+  Calculate mean of gradient norm squared
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$grad_norm2_mean(XX)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{XX}}{points to calculate at}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{XX}}{points to calculate at}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-grad_norm2_dist"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-grad_norm2_dist}{}}}
-\subsection{Method \code{grad_norm2_dist()}}{
-Calculate distribution of gradient norm squared
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$grad_norm2_dist(XX)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$grad_norm2_dist()}}{
+  Calculate distribution of gradient norm squared
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$grad_norm2_dist(XX)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{XX}}{points to calculate at}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{XX}}{points to calculate at}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-grad_norm2_sample"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-grad_norm2_sample}{}}}
-\subsection{Method \code{grad_norm2_sample()}}{
-Get samples of squared norm of gradient
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$grad_norm2_sample(XX, n)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$grad_norm2_sample()}}{
+  Get samples of squared norm of gradient
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$grad_norm2_sample(XX, n)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{XX}}{points to sample at}
+      \item{\code{n}}{Number of samples}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{XX}}{points to sample at}
-
-\item{\code{n}}{Number of samples}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-hessian"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-hessian}{}}}
-\subsection{Method \code{hessian()}}{
-Calculate Hessian
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$hessian(XX, as_array = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$hessian()}}{
+  Calculate Hessian
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$hessian(XX, as_array = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{XX}}{Points to calculate Hessian at}
+      \item{\code{as_array}}{Should result be an array?}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{XX}}{Points to calculate Hessian at}
-
-\item{\code{as_array}}{Should result be an array?}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-gradpredvar"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-gradpredvar}{}}}
-\subsection{Method \code{gradpredvar()}}{
-Calculate gradient of the predictive variance
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$gradpredvar(XX)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$gradpredvar()}}{
+  Calculate gradient of the predictive variance
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$gradpredvar(XX)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{XX}}{points to calculate at}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{XX}}{points to calculate at}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-sample"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-sample}{}}}
-\subsection{Method \code{sample()}}{
-Sample at rows of XX
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$sample(XX, n = 1)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$sample()}}{
+  Sample at rows of XX
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$sample(XX, n = 1)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{XX}}{Input matrix}
+      \item{\code{n}}{Number of samples}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{XX}}{Input matrix}
-
-\item{\code{n}}{Number of samples}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-optimize_fn"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-optimize_fn}{}}}
-\subsection{Method \code{optimize_fn()}}{
-Optimize any function of the GP prediction over the
+\subsection{\code{GauPro$optimize_fn()}}{
+  Optimize any function of the GP prediction over the
 valid input space.
 If there are inputs that should only be optimized over a discrete set
 of values, specify `mopar` for all parameters.
 Factor inputs will be handled automatically.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$optimize_fn(
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$optimize_fn(
   fn = NULL,
   lower = apply(self$X, 2, min),
   upper = apply(self$X, 2, max),
@@ -1482,73 +1448,64 @@ Factor inputs will be handled automatically.
   fngr = NULL,
   mopar = NULL,
   groupeval = FALSE
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{fn}}{Function to optimize}
-
-\item{\code{lower}}{Lower bounds to search within}
-
-\item{\code{upper}}{Upper bounds to search within}
-
-\item{\code{n0}}{Number of points to evaluate in initial stage}
-
-\item{\code{minimize}}{Are you trying to minimize the output?}
-
-\item{\code{fn_args}}{Arguments to pass to the function fn.}
-
-\item{\code{gr}}{Gradient of function to optimize.}
-
-\item{\code{fngr}}{Function that returns list with names elements "fn" for the
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{fn}}{Function to optimize}
+      \item{\code{lower}}{Lower bounds to search within}
+      \item{\code{upper}}{Upper bounds to search within}
+      \item{\code{n0}}{Number of points to evaluate in initial stage}
+      \item{\code{minimize}}{Are you trying to minimize the output?}
+      \item{\code{fn_args}}{Arguments to pass to the function fn.}
+      \item{\code{gr}}{Gradient of function to optimize.}
+      \item{\code{fngr}}{Function that returns list with names elements "fn" for the
 function value and "gr" for the gradient. Useful when it is slow to
 evaluate and fn/gr would duplicate calculations if done separately.}
-
-\item{\code{mopar}}{List of parameters using mixopt}
-
-\item{\code{groupeval}}{Can a matrix of points be evaluated? Otherwise just
+      \item{\code{mopar}}{List of parameters using mixopt}
+      \item{\code{groupeval}}{Can a matrix of points be evaluated? Otherwise just
 a single point at a time.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
-}
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-EI"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-EI}{}}}
-\subsection{Method \code{EI()}}{
-Calculate expected improvement
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$EI(x, minimize = FALSE, eps = 0, return_grad = FALSE, ...)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{x}}{Vector to calculate EI of, or matrix for whose rows it should
+\subsection{\code{GauPro$EI()}}{
+  Calculate expected improvement
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$EI(x, minimize = FALSE, eps = 0, return_grad = FALSE, ...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{x}}{Vector to calculate EI of, or matrix for whose rows it should
 be calculated}
-
-\item{\code{minimize}}{Are you trying to minimize the output?}
-
-\item{\code{eps}}{Exploration parameter}
-
-\item{\code{return_grad}}{Should the gradient be returned?}
-
-\item{\code{...}}{Additional args}
+      \item{\code{minimize}}{Are you trying to minimize the output?}
+      \item{\code{eps}}{Exploration parameter}
+      \item{\code{return_grad}}{Should the gradient be returned?}
+      \item{\code{...}}{Additional args}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
-}
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-maxEI"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-maxEI}{}}}
-\subsection{Method \code{maxEI()}}{
-Find the point that maximizes the expected improvement.
+\subsection{\code{GauPro$maxEI()}}{
+  Find the point that maximizes the expected improvement.
 If there are inputs that should only be optimized over a discrete set
 of values, specify `mopar` for all parameters.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$maxEI(
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$maxEI(
   lower = apply(self$X, 2, min),
   upper = apply(self$X, 2, max),
   n0 = 100,
@@ -1558,44 +1515,38 @@ of values, specify `mopar` for all parameters.
   EItype = "corrected",
   mopar = NULL,
   usegrad = FALSE
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{lower}}{Lower bounds to search within}
-
-\item{\code{upper}}{Upper bounds to search within}
-
-\item{\code{n0}}{Number of points to evaluate in initial stage}
-
-\item{\code{minimize}}{Are you trying to minimize the output?}
-
-\item{\code{eps}}{Exploration parameter}
-
-\item{\code{dontconvertback}}{If data was given in with a formula, should
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{lower}}{Lower bounds to search within}
+      \item{\code{upper}}{Upper bounds to search within}
+      \item{\code{n0}}{Number of points to evaluate in initial stage}
+      \item{\code{minimize}}{Are you trying to minimize the output?}
+      \item{\code{eps}}{Exploration parameter}
+      \item{\code{dontconvertback}}{If data was given in with a formula, should
 it converted back to the original scale?}
-
-\item{\code{EItype}}{Type of EI to calculate. One of "EI", "Augmented",
+      \item{\code{EItype}}{Type of EI to calculate. One of "EI", "Augmented",
 or "Corrected"}
-
-\item{\code{mopar}}{List of parameters using mixopt}
-
-\item{\code{usegrad}}{Should the gradient be used when optimizing?
+      \item{\code{mopar}}{List of parameters using mixopt}
+      \item{\code{usegrad}}{Should the gradient be used when optimizing?
 Can make it faster.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
-}
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-maxqEI"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-maxqEI}{}}}
-\subsection{Method \code{maxqEI()}}{
-Find the multiple points that maximize the expected
+\subsection{\code{GauPro$maxqEI()}}{
+  Find the multiple points that maximize the expected
 improvement. Currently only implements the constant liar method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$maxqEI(
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$maxqEI(
   npoints,
   method = "pred",
   lower = apply(self$X, 2, min),
@@ -1606,191 +1557,172 @@ improvement. Currently only implements the constant liar method.
   EItype = "corrected",
   dontconvertback = FALSE,
   mopar = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{npoints}}{Number of points to add}
-
-\item{\code{method}}{Method to use for setting the output value for the points
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{npoints}}{Number of points to add}
+      \item{\code{method}}{Method to use for setting the output value for the points
 chosen as a placeholder.
 Can be one of: "CL" for constant liar,
 which uses the best value seen yet; or "pred", which uses the predicted
 value, also called the Believer method in literature.}
-
-\item{\code{lower}}{Lower bounds to search within}
-
-\item{\code{upper}}{Upper bounds to search within}
-
-\item{\code{n0}}{Number of points to evaluate in initial stage}
-
-\item{\code{minimize}}{Are you trying to minimize the output?}
-
-\item{\code{eps}}{Exploration parameter}
-
-\item{\code{EItype}}{Type of EI to calculate. One of "EI", "Augmented",
+      \item{\code{lower}}{Lower bounds to search within}
+      \item{\code{upper}}{Upper bounds to search within}
+      \item{\code{n0}}{Number of points to evaluate in initial stage}
+      \item{\code{minimize}}{Are you trying to minimize the output?}
+      \item{\code{eps}}{Exploration parameter}
+      \item{\code{EItype}}{Type of EI to calculate. One of "EI", "Augmented",
 or "Corrected"}
-
-\item{\code{dontconvertback}}{If data was given in with a formula, should
+      \item{\code{dontconvertback}}{If data was given in with a formula, should
 it converted back to the original scale?}
+      \item{\code{mopar}}{List of parameters using mixopt}
+    }
+    \if{html}{\out{</div>}}
+  }
+}
 
-\item{\code{mopar}}{List of parameters using mixopt}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-KG"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-KG}{}}}
-\subsection{Method \code{KG()}}{
-Calculate Knowledge Gradient
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$KG(x, minimize = FALSE, eps = 0, current_extreme = NULL)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$KG()}}{
+  Calculate Knowledge Gradient
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$KG(x, minimize = FALSE, eps = 0, current_extreme = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{x}}{Point to calculate at}
+      \item{\code{minimize}}{Is the objective to minimize?}
+      \item{\code{eps}}{Exploration parameter}
+      \item{\code{current_extreme}}{Used for recursive solving}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{x}}{Point to calculate at}
-
-\item{\code{minimize}}{Is the objective to minimize?}
-
-\item{\code{eps}}{Exploration parameter}
-
-\item{\code{current_extreme}}{Used for recursive solving}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-AugmentedEI"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-AugmentedEI}{}}}
-\subsection{Method \code{AugmentedEI()}}{
-Calculated Augmented EI
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$AugmentedEI(
-  x,
-  minimize = FALSE,
-  eps = 0,
-  return_grad = F,
-  ...
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{x}}{Vector to calculate EI of, or matrix for whose rows it should
+\subsection{\code{GauPro$AugmentedEI()}}{
+  Calculated Augmented EI
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$AugmentedEI(x, minimize = FALSE, eps = 0, return_grad = F, ...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{x}}{Vector to calculate EI of, or matrix for whose rows it should
 be calculated}
-
-\item{\code{minimize}}{Are you trying to minimize the output?}
-
-\item{\code{eps}}{Exploration parameter}
-
-\item{\code{return_grad}}{Should the gradient be returned?}
-
-\item{\code{...}}{Additional args}
-
-\item{\code{f}}{The reference max, user shouldn't change this.}
+      \item{\code{minimize}}{Are you trying to minimize the output?}
+      \item{\code{eps}}{Exploration parameter}
+      \item{\code{return_grad}}{Should the gradient be returned?}
+      \item{\code{...}}{Additional args}
+      \item{\code{f}}{The reference max, user shouldn't change this.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
-}
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-CorrectedEI"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-CorrectedEI}{}}}
-\subsection{Method \code{CorrectedEI()}}{
-Calculated Augmented EI
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$CorrectedEI(
-  x,
-  minimize = FALSE,
-  eps = 0,
-  return_grad = F,
-  ...
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{x}}{Vector to calculate EI of, or matrix for whose rows it should
+\subsection{\code{GauPro$CorrectedEI()}}{
+  Calculated Augmented EI
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$CorrectedEI(x, minimize = FALSE, eps = 0, return_grad = F, ...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{x}}{Vector to calculate EI of, or matrix for whose rows it should
 be calculated}
-
-\item{\code{minimize}}{Are you trying to minimize the output?}
-
-\item{\code{eps}}{Exploration parameter}
-
-\item{\code{return_grad}}{Should the gradient be returned?}
-
-\item{\code{...}}{Additional args}
+      \item{\code{minimize}}{Are you trying to minimize the output?}
+      \item{\code{eps}}{Exploration parameter}
+      \item{\code{return_grad}}{Should the gradient be returned?}
+      \item{\code{...}}{Additional args}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
-}
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-importance"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-importance}{}}}
-\subsection{Method \code{importance()}}{
-Feature importance
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$importance(plot = TRUE, print_bars = TRUE)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$importance()}}{
+  Feature importance
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$importance(plot = TRUE, print_bars = TRUE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{plot}}{Should the plot be made?}
+      \item{\code{print_bars}}{Should the importances be printed as bars?}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{plot}}{Should the plot be made?}
-
-\item{\code{print_bars}}{Should the importances be printed as bars?}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-print"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-print}{}}}
-\subsection{Method \code{print()}}{
-Print this object
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$print()}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$print()}}{
+  Print this object
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$print()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-summary"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-summary}{}}}
-\subsection{Method \code{summary()}}{
-Summary
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$summary(...)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$summary()}}{
+  Summary
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$summary(...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{...}}{Additional arguments}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{...}}{Additional arguments}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GauPro_kernel_model$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

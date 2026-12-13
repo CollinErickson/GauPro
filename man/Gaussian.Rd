@@ -53,8 +53,6 @@ Object of \code{\link[R6]{R6Class}} with methods for fitting GP model.
 }
 \description{
 Gaussian Kernel R6 class
-
-Gaussian Kernel R6 class
 }
 \examples{
 k1 <- Gaussian$new(beta=0)
@@ -73,260 +71,260 @@ gp$plot1D()
 gp$cool1Dplot()
 }
 \section{Super classes}{
-\code{\link[GauPro:GauPro_kernel]{GauPro::GauPro_kernel}} -> \code{\link[GauPro:GauPro_kernel_beta]{GauPro::GauPro_kernel_beta}} -> \code{GauPro_kernel_Gaussian}
+\code{\link[GauPro:GauPro_kernel]{GauPro_kernel}} -> \code{\link[GauPro:GauPro_kernel_beta]{GauPro_kernel_beta}} -> \code{GauPro_kernel_Gaussian}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-GauPro_kernel_Gaussian-k}{\code{Gaussian$k()}}
-\item \href{#method-GauPro_kernel_Gaussian-kone}{\code{Gaussian$kone()}}
-\item \href{#method-GauPro_kernel_Gaussian-dC_dparams}{\code{Gaussian$dC_dparams()}}
-\item \href{#method-GauPro_kernel_Gaussian-C_dC_dparams}{\code{Gaussian$C_dC_dparams()}}
-\item \href{#method-GauPro_kernel_Gaussian-dC_dx}{\code{Gaussian$dC_dx()}}
-\item \href{#method-GauPro_kernel_Gaussian-d2C_dx2}{\code{Gaussian$d2C_dx2()}}
-\item \href{#method-GauPro_kernel_Gaussian-d2C_dudv}{\code{Gaussian$d2C_dudv()}}
-\item \href{#method-GauPro_kernel_Gaussian-d2C_dudv_ueqvrows}{\code{Gaussian$d2C_dudv_ueqvrows()}}
-\item \href{#method-GauPro_kernel_Gaussian-print}{\code{Gaussian$print()}}
-\item \href{#method-GauPro_kernel_Gaussian-clone}{\code{Gaussian$clone()}}
+  \itemize{
+    \item \href{#method-GauPro_kernel_Gaussian-k}{\code{GauPro_kernel_Gaussian$k()}}
+    \item \href{#method-GauPro_kernel_Gaussian-kone}{\code{GauPro_kernel_Gaussian$kone()}}
+    \item \href{#method-GauPro_kernel_Gaussian-dC_dparams}{\code{GauPro_kernel_Gaussian$dC_dparams()}}
+    \item \href{#method-GauPro_kernel_Gaussian-C_dC_dparams}{\code{GauPro_kernel_Gaussian$C_dC_dparams()}}
+    \item \href{#method-GauPro_kernel_Gaussian-dC_dx}{\code{GauPro_kernel_Gaussian$dC_dx()}}
+    \item \href{#method-GauPro_kernel_Gaussian-d2C_dx2}{\code{GauPro_kernel_Gaussian$d2C_dx2()}}
+    \item \href{#method-GauPro_kernel_Gaussian-d2C_dudv}{\code{GauPro_kernel_Gaussian$d2C_dudv()}}
+    \item \href{#method-GauPro_kernel_Gaussian-d2C_dudv_ueqvrows}{\code{GauPro_kernel_Gaussian$d2C_dudv_ueqvrows()}}
+    \item \href{#method-GauPro_kernel_Gaussian-print}{\code{GauPro_kernel_Gaussian$print()}}
+    \item \href{#method-GauPro_kernel_Gaussian-clone}{\code{GauPro_kernel_Gaussian$clone()}}
+  }
 }
-}
-\if{html}{\out{
-<details><summary>Inherited methods</summary>
+\if{html}{\out{<details><summary>Inherited methods</summary>
 <ul>
-<li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel" data-id="plot"><a href='../../GauPro/html/GauPro_kernel.html#method-GauPro_kernel-plot'><code>GauPro::GauPro_kernel$plot()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="initialize"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-initialize'><code>GauPro::GauPro_kernel_beta$initialize()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="param_optim_lower"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-param_optim_lower'><code>GauPro::GauPro_kernel_beta$param_optim_lower()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="param_optim_start"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-param_optim_start'><code>GauPro::GauPro_kernel_beta$param_optim_start()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="param_optim_start0"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-param_optim_start0'><code>GauPro::GauPro_kernel_beta$param_optim_start0()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="param_optim_upper"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-param_optim_upper'><code>GauPro::GauPro_kernel_beta$param_optim_upper()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="s2_from_params"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-s2_from_params'><code>GauPro::GauPro_kernel_beta$s2_from_params()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="set_params_from_optim"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-set_params_from_optim'><code>GauPro::GauPro_kernel_beta$set_params_from_optim()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel" data-id="plot"><a href='../../GauPro/html/GauPro_kernel.html#method-GauPro_kernel-plot'><code>GauPro_kernel$plot()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="initialize"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-initialize'><code>GauPro_kernel_beta$initialize()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="param_optim_lower"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-param_optim_lower'><code>GauPro_kernel_beta$param_optim_lower()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="param_optim_start"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-param_optim_start'><code>GauPro_kernel_beta$param_optim_start()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="param_optim_start0"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-param_optim_start0'><code>GauPro_kernel_beta$param_optim_start0()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="param_optim_upper"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-param_optim_upper'><code>GauPro_kernel_beta$param_optim_upper()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="s2_from_params"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-s2_from_params'><code>GauPro_kernel_beta$s2_from_params()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="set_params_from_optim"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-set_params_from_optim'><code>GauPro_kernel_beta$set_params_from_optim()</code></a></span></li>
 </ul>
-</details>
-}}
+</details>}}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_Gaussian-k"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_Gaussian-k}{}}}
-\subsection{Method \code{k()}}{
-Calculate covariance between two points
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Gaussian$k(x, y = NULL, beta = self$beta, s2 = self$s2, params = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{x}}{vector.}
-
-\item{\code{y}}{vector, optional. If excluded, find correlation
+\subsection{\code{GauPro_kernel_Gaussian$k()}}{
+  Calculate covariance between two points
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_Gaussian$k(
+  x,
+  y = NULL,
+  beta = self$beta,
+  s2 = self$s2,
+  params = NULL
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{x}}{vector.}
+      \item{\code{y}}{vector, optional. If excluded, find correlation
 of x with itself.}
-
-\item{\code{beta}}{Correlation parameters.}
-
-\item{\code{s2}}{Variance parameter.}
-
-\item{\code{params}}{parameters to use instead of beta and s2.}
+      \item{\code{beta}}{Correlation parameters.}
+      \item{\code{s2}}{Variance parameter.}
+      \item{\code{params}}{parameters to use instead of beta and s2.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
-}
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_Gaussian-kone"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_Gaussian-kone}{}}}
-\subsection{Method \code{kone()}}{
-Find covariance of two points
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Gaussian$kone(x, y, beta, theta, s2)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_Gaussian$kone()}}{
+  Find covariance of two points
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_Gaussian$kone(x, y, beta, theta, s2)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{x}}{vector}
+      \item{\code{y}}{vector}
+      \item{\code{beta}}{correlation parameters on log scale}
+      \item{\code{theta}}{correlation parameters on regular scale}
+      \item{\code{s2}}{Variance parameter}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{x}}{vector}
-
-\item{\code{y}}{vector}
-
-\item{\code{beta}}{correlation parameters on log scale}
-
-\item{\code{theta}}{correlation parameters on regular scale}
-
-\item{\code{s2}}{Variance parameter}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_Gaussian-dC_dparams"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_Gaussian-dC_dparams}{}}}
-\subsection{Method \code{dC_dparams()}}{
-Derivative of covariance with respect to parameters
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Gaussian$dC_dparams(params = NULL, X, C_nonug, C, nug)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_Gaussian$dC_dparams()}}{
+  Derivative of covariance with respect to parameters
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_Gaussian$dC_dparams(params = NULL, X, C_nonug, C, nug)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{params}}{Kernel parameters}
+      \item{\code{X}}{matrix of points in rows}
+      \item{\code{C_nonug}}{Covariance without nugget added to diagonal}
+      \item{\code{C}}{Covariance with nugget}
+      \item{\code{nug}}{Value of nugget}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{params}}{Kernel parameters}
-
-\item{\code{X}}{matrix of points in rows}
-
-\item{\code{C_nonug}}{Covariance without nugget added to diagonal}
-
-\item{\code{C}}{Covariance with nugget}
-
-\item{\code{nug}}{Value of nugget}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_Gaussian-C_dC_dparams"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_Gaussian-C_dC_dparams}{}}}
-\subsection{Method \code{C_dC_dparams()}}{
-Calculate covariance matrix and its derivative
+\subsection{\code{GauPro_kernel_Gaussian$C_dC_dparams()}}{
+  Calculate covariance matrix and its derivative
  with respect to parameters
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Gaussian$C_dC_dparams(params = NULL, X, nug)}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_Gaussian$C_dC_dparams(params = NULL, X, nug)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{params}}{Kernel parameters}
+      \item{\code{X}}{matrix of points in rows}
+      \item{\code{nug}}{Value of nugget}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{params}}{Kernel parameters}
-
-\item{\code{X}}{matrix of points in rows}
-
-\item{\code{nug}}{Value of nugget}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_Gaussian-dC_dx"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_Gaussian-dC_dx}{}}}
-\subsection{Method \code{dC_dx()}}{
-Derivative of covariance with respect to X
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Gaussian$dC_dx(XX, X, theta, beta = self$beta, s2 = self$s2)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_Gaussian$dC_dx()}}{
+  Derivative of covariance with respect to X
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_Gaussian$dC_dx(XX, X, theta, beta = self$beta, s2 = self$s2)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{XX}}{matrix of points}
+      \item{\code{X}}{matrix of points to take derivative with respect to}
+      \item{\code{theta}}{Correlation parameters}
+      \item{\code{beta}}{log of theta}
+      \item{\code{s2}}{Variance parameter}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{XX}}{matrix of points}
-
-\item{\code{X}}{matrix of points to take derivative with respect to}
-
-\item{\code{theta}}{Correlation parameters}
-
-\item{\code{beta}}{log of theta}
-
-\item{\code{s2}}{Variance parameter}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_Gaussian-d2C_dx2"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_Gaussian-d2C_dx2}{}}}
-\subsection{Method \code{d2C_dx2()}}{
-Second derivative of covariance with respect to X
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Gaussian$d2C_dx2(XX, X, theta, beta = self$beta, s2 = self$s2)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_Gaussian$d2C_dx2()}}{
+  Second derivative of covariance with respect to X
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_Gaussian$d2C_dx2(XX, X, theta, beta = self$beta, s2 = self$s2)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{XX}}{matrix of points}
+      \item{\code{X}}{matrix of points to take derivative with respect to}
+      \item{\code{theta}}{Correlation parameters}
+      \item{\code{beta}}{log of theta}
+      \item{\code{s2}}{Variance parameter}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{XX}}{matrix of points}
-
-\item{\code{X}}{matrix of points to take derivative with respect to}
-
-\item{\code{theta}}{Correlation parameters}
-
-\item{\code{beta}}{log of theta}
-
-\item{\code{s2}}{Variance parameter}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_Gaussian-d2C_dudv"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_Gaussian-d2C_dudv}{}}}
-\subsection{Method \code{d2C_dudv()}}{
-Second derivative of covariance with respect to
+\subsection{\code{GauPro_kernel_Gaussian$d2C_dudv()}}{
+  Second derivative of covariance with respect to
 X and XX each once.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Gaussian$d2C_dudv(XX, X, theta, beta = self$beta, s2 = self$s2)}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_Gaussian$d2C_dudv(XX, X, theta, beta = self$beta, s2 = self$s2)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{XX}}{matrix of points}
+      \item{\code{X}}{matrix of points to take derivative with respect to}
+      \item{\code{theta}}{Correlation parameters}
+      \item{\code{beta}}{log of theta}
+      \item{\code{s2}}{Variance parameter}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{XX}}{matrix of points}
-
-\item{\code{X}}{matrix of points to take derivative with respect to}
-
-\item{\code{theta}}{Correlation parameters}
-
-\item{\code{beta}}{log of theta}
-
-\item{\code{s2}}{Variance parameter}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_Gaussian-d2C_dudv_ueqvrows"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_Gaussian-d2C_dudv_ueqvrows}{}}}
-\subsection{Method \code{d2C_dudv_ueqvrows()}}{
-Second derivative of covariance with respect to X and XX
+\subsection{\code{GauPro_kernel_Gaussian$d2C_dudv_ueqvrows()}}{
+  Second derivative of covariance with respect to X and XX
 when they equal the same value
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Gaussian$d2C_dudv_ueqvrows(XX, theta, beta = self$beta, s2 = self$s2)}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_Gaussian$d2C_dudv_ueqvrows(
+  XX,
+  theta,
+  beta = self$beta,
+  s2 = self$s2
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{XX}}{matrix of points}
+      \item{\code{theta}}{Correlation parameters}
+      \item{\code{beta}}{log of theta}
+      \item{\code{s2}}{Variance parameter}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{XX}}{matrix of points}
-
-\item{\code{theta}}{Correlation parameters}
-
-\item{\code{beta}}{log of theta}
-
-\item{\code{s2}}{Variance parameter}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_Gaussian-print"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_Gaussian-print}{}}}
-\subsection{Method \code{print()}}{
-Print this object
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Gaussian$print()}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_Gaussian$print()}}{
+  Print this object
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_Gaussian$print()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_Gaussian-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_Gaussian-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Gaussian$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_Gaussian$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_Gaussian$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

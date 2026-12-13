@@ -52,11 +52,6 @@ each dimension.}
 Object of \code{\link[R6]{R6Class}} with methods for fitting GP model.
 }
 \description{
-Matern 5/2 Kernel R6 class
-
-Matern 5/2 Kernel R6 class
-}
-\details{
 \eqn{k(x, y) = s2 * (1 + t1 + t1^2 / 3) * exp(-t1) }
 where
 \eqn{t1 = sqrt(5) * sqrt(sum(theta * (x-y)^2))}
@@ -75,167 +70,167 @@ gp$plot1D()
 gp$cool1Dplot()
 }
 \section{Super classes}{
-\code{\link[GauPro:GauPro_kernel]{GauPro::GauPro_kernel}} -> \code{\link[GauPro:GauPro_kernel_beta]{GauPro::GauPro_kernel_beta}} -> \code{GauPro_kernel_Matern52}
+\code{\link[GauPro:GauPro_kernel]{GauPro_kernel}} -> \code{\link[GauPro:GauPro_kernel_beta]{GauPro_kernel_beta}} -> \code{GauPro_kernel_Matern52}
 }
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{sqrt5}}{Saved value of square root of 5}
-}
-\if{html}{\out{</div>}}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{sqrt5}}{Saved value of square root of 5}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-GauPro_kernel_Matern52-k}{\code{Matern52$k()}}
-\item \href{#method-GauPro_kernel_Matern52-kone}{\code{Matern52$kone()}}
-\item \href{#method-GauPro_kernel_Matern52-dC_dparams}{\code{Matern52$dC_dparams()}}
-\item \href{#method-GauPro_kernel_Matern52-dC_dx}{\code{Matern52$dC_dx()}}
-\item \href{#method-GauPro_kernel_Matern52-print}{\code{Matern52$print()}}
-\item \href{#method-GauPro_kernel_Matern52-clone}{\code{Matern52$clone()}}
+  \itemize{
+    \item \href{#method-GauPro_kernel_Matern52-k}{\code{GauPro_kernel_Matern52$k()}}
+    \item \href{#method-GauPro_kernel_Matern52-kone}{\code{GauPro_kernel_Matern52$kone()}}
+    \item \href{#method-GauPro_kernel_Matern52-dC_dparams}{\code{GauPro_kernel_Matern52$dC_dparams()}}
+    \item \href{#method-GauPro_kernel_Matern52-dC_dx}{\code{GauPro_kernel_Matern52$dC_dx()}}
+    \item \href{#method-GauPro_kernel_Matern52-print}{\code{GauPro_kernel_Matern52$print()}}
+    \item \href{#method-GauPro_kernel_Matern52-clone}{\code{GauPro_kernel_Matern52$clone()}}
+  }
 }
-}
-\if{html}{\out{
-<details><summary>Inherited methods</summary>
+\if{html}{\out{<details><summary>Inherited methods</summary>
 <ul>
-<li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel" data-id="plot"><a href='../../GauPro/html/GauPro_kernel.html#method-GauPro_kernel-plot'><code>GauPro::GauPro_kernel$plot()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="C_dC_dparams"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-C_dC_dparams'><code>GauPro::GauPro_kernel_beta$C_dC_dparams()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="initialize"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-initialize'><code>GauPro::GauPro_kernel_beta$initialize()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="param_optim_lower"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-param_optim_lower'><code>GauPro::GauPro_kernel_beta$param_optim_lower()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="param_optim_start"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-param_optim_start'><code>GauPro::GauPro_kernel_beta$param_optim_start()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="param_optim_start0"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-param_optim_start0'><code>GauPro::GauPro_kernel_beta$param_optim_start0()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="param_optim_upper"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-param_optim_upper'><code>GauPro::GauPro_kernel_beta$param_optim_upper()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="s2_from_params"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-s2_from_params'><code>GauPro::GauPro_kernel_beta$s2_from_params()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="set_params_from_optim"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-set_params_from_optim'><code>GauPro::GauPro_kernel_beta$set_params_from_optim()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel" data-id="plot"><a href='../../GauPro/html/GauPro_kernel.html#method-GauPro_kernel-plot'><code>GauPro_kernel$plot()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="C_dC_dparams"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-C_dC_dparams'><code>GauPro_kernel_beta$C_dC_dparams()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="initialize"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-initialize'><code>GauPro_kernel_beta$initialize()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="param_optim_lower"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-param_optim_lower'><code>GauPro_kernel_beta$param_optim_lower()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="param_optim_start"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-param_optim_start'><code>GauPro_kernel_beta$param_optim_start()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="param_optim_start0"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-param_optim_start0'><code>GauPro_kernel_beta$param_optim_start0()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="param_optim_upper"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-param_optim_upper'><code>GauPro_kernel_beta$param_optim_upper()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="s2_from_params"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-s2_from_params'><code>GauPro_kernel_beta$s2_from_params()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="GauPro" data-topic="GauPro_kernel_beta" data-id="set_params_from_optim"><a href='../../GauPro/html/GauPro_kernel_beta.html#method-GauPro_kernel_beta-set_params_from_optim'><code>GauPro_kernel_beta$set_params_from_optim()</code></a></span></li>
 </ul>
-</details>
-}}
+</details>}}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_Matern52-k"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_Matern52-k}{}}}
-\subsection{Method \code{k()}}{
-Calculate covariance between two points
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Matern52$k(x, y = NULL, beta = self$beta, s2 = self$s2, params = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{x}}{vector.}
-
-\item{\code{y}}{vector, optional. If excluded, find correlation
+\subsection{\code{GauPro_kernel_Matern52$k()}}{
+  Calculate covariance between two points
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_Matern52$k(
+  x,
+  y = NULL,
+  beta = self$beta,
+  s2 = self$s2,
+  params = NULL
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{x}}{vector.}
+      \item{\code{y}}{vector, optional. If excluded, find correlation
 of x with itself.}
-
-\item{\code{beta}}{Correlation parameters.}
-
-\item{\code{s2}}{Variance parameter.}
-
-\item{\code{params}}{parameters to use instead of beta and s2.}
+      \item{\code{beta}}{Correlation parameters.}
+      \item{\code{s2}}{Variance parameter.}
+      \item{\code{params}}{parameters to use instead of beta and s2.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
-}
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_Matern52-kone"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_Matern52-kone}{}}}
-\subsection{Method \code{kone()}}{
-Find covariance of two points
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Matern52$kone(x, y, beta, theta, s2)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_Matern52$kone()}}{
+  Find covariance of two points
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_Matern52$kone(x, y, beta, theta, s2)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{x}}{vector}
+      \item{\code{y}}{vector}
+      \item{\code{beta}}{correlation parameters on log scale}
+      \item{\code{theta}}{correlation parameters on regular scale}
+      \item{\code{s2}}{Variance parameter}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{x}}{vector}
-
-\item{\code{y}}{vector}
-
-\item{\code{beta}}{correlation parameters on log scale}
-
-\item{\code{theta}}{correlation parameters on regular scale}
-
-\item{\code{s2}}{Variance parameter}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_Matern52-dC_dparams"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_Matern52-dC_dparams}{}}}
-\subsection{Method \code{dC_dparams()}}{
-Derivative of covariance with respect to parameters
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Matern52$dC_dparams(params = NULL, X, C_nonug, C, nug)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_Matern52$dC_dparams()}}{
+  Derivative of covariance with respect to parameters
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_Matern52$dC_dparams(params = NULL, X, C_nonug, C, nug)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{params}}{Kernel parameters}
+      \item{\code{X}}{matrix of points in rows}
+      \item{\code{C_nonug}}{Covariance without nugget added to diagonal}
+      \item{\code{C}}{Covariance with nugget}
+      \item{\code{nug}}{Value of nugget}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{params}}{Kernel parameters}
-
-\item{\code{X}}{matrix of points in rows}
-
-\item{\code{C_nonug}}{Covariance without nugget added to diagonal}
-
-\item{\code{C}}{Covariance with nugget}
-
-\item{\code{nug}}{Value of nugget}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_Matern52-dC_dx"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_Matern52-dC_dx}{}}}
-\subsection{Method \code{dC_dx()}}{
-Derivative of covariance with respect to X
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Matern52$dC_dx(XX, X, theta, beta = self$beta, s2 = self$s2)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_Matern52$dC_dx()}}{
+  Derivative of covariance with respect to X
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_Matern52$dC_dx(XX, X, theta, beta = self$beta, s2 = self$s2)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{XX}}{matrix of points}
+      \item{\code{X}}{matrix of points to take derivative with respect to}
+      \item{\code{theta}}{Correlation parameters}
+      \item{\code{beta}}{log of theta}
+      \item{\code{s2}}{Variance parameter}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{XX}}{matrix of points}
-
-\item{\code{X}}{matrix of points to take derivative with respect to}
-
-\item{\code{theta}}{Correlation parameters}
-
-\item{\code{beta}}{log of theta}
-
-\item{\code{s2}}{Variance parameter}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_Matern52-print"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_Matern52-print}{}}}
-\subsection{Method \code{print()}}{
-Print this object
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Matern52$print()}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_Matern52$print()}}{
+  Print this object
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_Matern52$print()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_kernel_Matern52-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_kernel_Matern52-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Matern52$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_kernel_Matern52$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_kernel_Matern52$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

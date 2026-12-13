@@ -83,10 +83,12 @@ importFrom(ggplot2,ggplot)
 importFrom(mixopt,mopar_cts)
 importFrom(numDeriv,grad)
 importFrom(rmarkdown,html_vignette)
-importFrom(stats,binom.test)
-importFrom(stats,model.frame)
-importFrom(stats,optim)
-importFrom(stats,runif)
+importFrom(stats,
+  binom.test,
+  model.frame,
+  optim,
+  runif
+)
 importFrom(tidyr,pivot_longer)
 useDynLib(GauPro)
 useDynLib(GauPro, .registration = TRUE)

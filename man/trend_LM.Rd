@@ -12,58 +12,57 @@ Object of \code{\link[R6]{R6Class}} with methods for fitting GP model.
 }
 \description{
 Trend R6 class
-
-Trend R6 class
 }
 \examples{
 t1 <- trend_LM$new(D=2)
 }
 \section{Super class}{
-\code{\link[GauPro:GauPro_trend]{GauPro::GauPro_trend}} -> \code{GauPro_trend_LM}
+\code{\link[GauPro:GauPro_trend]{GauPro_trend}} -> \code{GauPro_trend_LM}
 }
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{m}}{Trend parameters}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{m}}{Trend parameters}
 
-\item{\code{m_lower}}{m lower bound}
+    \item{\code{m_lower}}{m lower bound}
 
-\item{\code{m_upper}}{m upper bound}
+    \item{\code{m_upper}}{m upper bound}
 
-\item{\code{m_est}}{Should m be estimated?}
+    \item{\code{m_est}}{Should m be estimated?}
 
-\item{\code{b}}{trend parameter}
+    \item{\code{b}}{trend parameter}
 
-\item{\code{b_lower}}{trend lower bounds}
+    \item{\code{b_lower}}{trend lower bounds}
 
-\item{\code{b_upper}}{trend upper bounds}
+    \item{\code{b_upper}}{trend upper bounds}
 
-\item{\code{b_est}}{Should b be estimated?}
-}
-\if{html}{\out{</div>}}
+    \item{\code{b_est}}{Should b be estimated?}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-GauPro_trend_LM-new}{\code{trend_LM$new()}}
-\item \href{#method-GauPro_trend_LM-Z}{\code{trend_LM$Z()}}
-\item \href{#method-GauPro_trend_LM-dZ_dparams}{\code{trend_LM$dZ_dparams()}}
-\item \href{#method-GauPro_trend_LM-dZ_dx}{\code{trend_LM$dZ_dx()}}
-\item \href{#method-GauPro_trend_LM-param_optim_start}{\code{trend_LM$param_optim_start()}}
-\item \href{#method-GauPro_trend_LM-param_optim_start0}{\code{trend_LM$param_optim_start0()}}
-\item \href{#method-GauPro_trend_LM-param_optim_lower}{\code{trend_LM$param_optim_lower()}}
-\item \href{#method-GauPro_trend_LM-param_optim_upper}{\code{trend_LM$param_optim_upper()}}
-\item \href{#method-GauPro_trend_LM-set_params_from_optim}{\code{trend_LM$set_params_from_optim()}}
-\item \href{#method-GauPro_trend_LM-clone}{\code{trend_LM$clone()}}
-}
+  \itemize{
+    \item \href{#method-GauPro_trend_LM-initialize}{\code{GauPro_trend_LM$new()}}
+    \item \href{#method-GauPro_trend_LM-Z}{\code{GauPro_trend_LM$Z()}}
+    \item \href{#method-GauPro_trend_LM-dZ_dparams}{\code{GauPro_trend_LM$dZ_dparams()}}
+    \item \href{#method-GauPro_trend_LM-dZ_dx}{\code{GauPro_trend_LM$dZ_dx()}}
+    \item \href{#method-GauPro_trend_LM-param_optim_start}{\code{GauPro_trend_LM$param_optim_start()}}
+    \item \href{#method-GauPro_trend_LM-param_optim_start0}{\code{GauPro_trend_LM$param_optim_start0()}}
+    \item \href{#method-GauPro_trend_LM-param_optim_lower}{\code{GauPro_trend_LM$param_optim_lower()}}
+    \item \href{#method-GauPro_trend_LM-param_optim_upper}{\code{GauPro_trend_LM$param_optim_upper()}}
+    \item \href{#method-GauPro_trend_LM-set_params_from_optim}{\code{GauPro_trend_LM$set_params_from_optim()}}
+    \item \href{#method-GauPro_trend_LM-clone}{\code{GauPro_trend_LM$clone()}}
+  }
 }
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-GauPro_trend_LM-new"></a>}}
-\if{latex}{\out{\hypertarget{method-GauPro_trend_LM-new}{}}}
-\subsection{Method \code{new()}}{
-Initialize trend object
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{trend_LM$new(
+\if{html}{\out{<a id="method-GauPro_trend_LM-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-GauPro_trend_LM-initialize}{}}}
+\subsection{\code{GauPro_trend_LM$new()}}{
+  Initialize trend object
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_trend_LM$new(
   D,
   m = rep(0, D),
   m_lower = rep(-Inf, D),
@@ -73,220 +72,217 @@ Initialize trend object
   b_lower = -Inf,
   b_upper = Inf,
   b_est = TRUE
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{D}}{Number of input dimensions of data}
+      \item{\code{m}}{trend initial parameters}
+      \item{\code{m_lower}}{trend lower bounds}
+      \item{\code{m_upper}}{trend upper bounds}
+      \item{\code{m_est}}{Logical of whether each param should be estimated}
+      \item{\code{b}}{trend parameter}
+      \item{\code{b_lower}}{trend lower bounds}
+      \item{\code{b_upper}}{trend upper bounds}
+      \item{\code{b_est}}{Should b be estimated?}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{D}}{Number of input dimensions of data}
-
-\item{\code{m}}{trend initial parameters}
-
-\item{\code{m_lower}}{trend lower bounds}
-
-\item{\code{m_upper}}{trend upper bounds}
-
-\item{\code{m_est}}{Logical of whether each param should be estimated}
-
-\item{\code{b}}{trend parameter}
-
-\item{\code{b_lower}}{trend lower bounds}
-
-\item{\code{b_upper}}{trend upper bounds}
-
-\item{\code{b_est}}{Should b be estimated?}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_trend_LM-Z"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_trend_LM-Z}{}}}
-\subsection{Method \code{Z()}}{
-Get trend value for given matrix X
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{trend_LM$Z(X, m = self$m, b = self$b, params = NULL)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_trend_LM$Z()}}{
+  Get trend value for given matrix X
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_trend_LM$Z(X, m = self$m, b = self$b, params = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{X}}{matrix of points}
+      \item{\code{m}}{trend parameters}
+      \item{\code{b}}{trend parameters (slopes)}
+      \item{\code{params}}{trend parameters}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{X}}{matrix of points}
-
-\item{\code{m}}{trend parameters}
-
-\item{\code{b}}{trend parameters (slopes)}
-
-\item{\code{params}}{trend parameters}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_trend_LM-dZ_dparams"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_trend_LM-dZ_dparams}{}}}
-\subsection{Method \code{dZ_dparams()}}{
-Derivative of trend with respect to trend parameters
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{trend_LM$dZ_dparams(X, m = self$m_est, b = self$b_est, params = NULL)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_trend_LM$dZ_dparams()}}{
+  Derivative of trend with respect to trend parameters
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_trend_LM$dZ_dparams(X, m = self$m_est, b = self$b_est, params = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{X}}{matrix of points}
+      \item{\code{m}}{trend values}
+      \item{\code{b}}{trend intercept}
+      \item{\code{params}}{overrides m}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{X}}{matrix of points}
-
-\item{\code{m}}{trend values}
-
-\item{\code{b}}{trend intercept}
-
-\item{\code{params}}{overrides m}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_trend_LM-dZ_dx"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_trend_LM-dZ_dx}{}}}
-\subsection{Method \code{dZ_dx()}}{
-Derivative of trend with respect to X
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{trend_LM$dZ_dx(X, m = self$m, params = NULL)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_trend_LM$dZ_dx()}}{
+  Derivative of trend with respect to X
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_trend_LM$dZ_dx(X, m = self$m, params = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{X}}{matrix of points}
+      \item{\code{m}}{trend values}
+      \item{\code{params}}{overrides m}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{X}}{matrix of points}
-
-\item{\code{m}}{trend values}
-
-\item{\code{params}}{overrides m}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_trend_LM-param_optim_start"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_trend_LM-param_optim_start}{}}}
-\subsection{Method \code{param_optim_start()}}{
-Get parameter initial point for optimization
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{trend_LM$param_optim_start(
+\subsection{\code{GauPro_trend_LM$param_optim_start()}}{
+  Get parameter initial point for optimization
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_trend_LM$param_optim_start(
   jitter = FALSE,
   b_est = self$b_est,
   m_est = self$m_est
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{jitter}}{Not used}
+      \item{\code{b_est}}{If the mean should be estimated.}
+      \item{\code{m_est}}{If the linear terms should be estimated.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{jitter}}{Not used}
-
-\item{\code{b_est}}{If the mean should be estimated.}
-
-\item{\code{m_est}}{If the linear terms should be estimated.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_trend_LM-param_optim_start0"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_trend_LM-param_optim_start0}{}}}
-\subsection{Method \code{param_optim_start0()}}{
-Get parameter initial point for optimization
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{trend_LM$param_optim_start0(
+\subsection{\code{GauPro_trend_LM$param_optim_start0()}}{
+  Get parameter initial point for optimization
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_trend_LM$param_optim_start0(
   jitter = FALSE,
   b_est = self$b_est,
   m_est = self$m_est
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{jitter}}{Not used}
+      \item{\code{b_est}}{If the mean should be estimated.}
+      \item{\code{m_est}}{If the linear terms should be estimated.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{jitter}}{Not used}
-
-\item{\code{b_est}}{If the mean should be estimated.}
-
-\item{\code{m_est}}{If the linear terms should be estimated.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_trend_LM-param_optim_lower"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_trend_LM-param_optim_lower}{}}}
-\subsection{Method \code{param_optim_lower()}}{
-Get parameter lower bounds for optimization
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{trend_LM$param_optim_lower(b_est = self$b_est, m_est = self$m_est)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_trend_LM$param_optim_lower()}}{
+  Get parameter lower bounds for optimization
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_trend_LM$param_optim_lower(b_est = self$b_est, m_est = self$m_est)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{b_est}}{If the mean should be estimated.}
+      \item{\code{m_est}}{If the linear terms should be estimated.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{b_est}}{If the mean should be estimated.}
-
-\item{\code{m_est}}{If the linear terms should be estimated.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_trend_LM-param_optim_upper"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_trend_LM-param_optim_upper}{}}}
-\subsection{Method \code{param_optim_upper()}}{
-Get parameter upper bounds for optimization
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{trend_LM$param_optim_upper(b_est = self$b_est, m_est = self$m_est)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_trend_LM$param_optim_upper()}}{
+  Get parameter upper bounds for optimization
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_trend_LM$param_optim_upper(b_est = self$b_est, m_est = self$m_est)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{b_est}}{If the mean should be estimated.}
+      \item{\code{m_est}}{If the linear terms should be estimated.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{b_est}}{If the mean should be estimated.}
-
-\item{\code{m_est}}{If the linear terms should be estimated.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_trend_LM-set_params_from_optim"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_trend_LM-set_params_from_optim}{}}}
-\subsection{Method \code{set_params_from_optim()}}{
-Set parameters after optimization
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{trend_LM$set_params_from_optim(optim_out)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_trend_LM$set_params_from_optim()}}{
+  Set parameters after optimization
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_trend_LM$set_params_from_optim(optim_out)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{optim_out}}{Output from optim}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{optim_out}}{Output from optim}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GauPro_trend_LM-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-GauPro_trend_LM-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{trend_LM$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{GauPro_trend_LM$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GauPro_trend_LM$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }
