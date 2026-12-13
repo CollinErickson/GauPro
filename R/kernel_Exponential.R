@@ -140,8 +140,8 @@ Exponential <- R6::R6Class(
         if (self$beta_est) {
           for (i in seq(1, n-1, 1)) {
             for (j in seq(i+1, n, 1)) {
-              t1 <- -1 * C_nonug[i,j] * log10 * .5 / (-log(C[i,j]/s2))
               if (!self$isotropic) {
+                t1 <- -1 * C_nonug[i,j] * log10 * .5 / (-log(C[i,j]/s2))
                 for (k in 1:length(beta)) {
                   if (X[i,k] == X[j,k]) {
                     dC_dparams[k,i,j] <- 0
@@ -151,9 +151,8 @@ Exponential <- R6::R6Class(
                   dC_dparams[k,j,i] <- dC_dparams[k,i,j]
                 }
               } else {
-                # dC_dparams[1,i,j] <- -C_nonug[i,j] * .5 * t1 * log10
-                # dC_dparams[1,i,j] <- -s2 * exp(-t1) * .5 * t1 * log10
-                dC_dparams[1,i,j] <- t1 * sum((X[i,] - X[j,])^2) * theta[1]
+                r <- sqrt(sum((X[i,] - X[j,])^2) * theta[1])
+                dC_dparams[1,i,j] <- -0.5 * C_nonug[i,j] * r * log10
                 dC_dparams[1,j,i] <- dC_dparams[1,i,j]
               }
             }

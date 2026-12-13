@@ -8,6 +8,8 @@ test_that("kernel grad works", { # kernel grad works----
                   Matern52$new(c(0,.3)),
                   RatQuad$new(c(0,.3),0),
                   Periodic$new(p=c(.4,.3),alpha=1),
+                  PowerExp$new(beta=c(0,.3)),
+                  PowerExp$new(beta=c(0,.3), alpha=c(1.5, 1.95), alpha_est=FALSE),
                   White$new(s2=.96))
   set.seed(0)
   n <- 30

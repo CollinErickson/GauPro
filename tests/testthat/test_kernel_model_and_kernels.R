@@ -18,6 +18,19 @@ if (requireNamespace('testthatmulti', quietly = TRUE)) {
   ttm_expect_no_error <- testthat::expect_no_error
 }
 
+kernel_has_grad_at_self <- function(kern) {
+  if (inherits(kern, c("GauPro_kernel_product", "GauPro_kernel_sum"))) {
+    return(kernel_has_grad_at_self(kern$k1) && kernel_has_grad_at_self(kern$k2))
+  }
+  if (inherits(kern, "GauPro_kernel_IgnoreInds")) {
+    return(kernel_has_grad_at_self(kern$kernel))
+  }
+  if (inherits(kern, "GauPro_kernel_PowerExp")) {
+    return(all(kern$alpha > 1))
+  }
+  !inherits(kern, c("GauPro_kernel_Triangle", "GauPro_kernel_Exponential"))
+}
+
 # Cts kernels 1D ----
 test_that("Cts kernels 1D", {
   n <- sample(11:18, 1)
@@ -183,8 +196,7 @@ test_that("Cts kernels 1D", {
                    label=paste(j, kern_char, 'gp$grad'))
       # grad at self shouldn't be zero, except for Triangle, Exponential, PowerExp.
       expect_no_error(gpgradX <- gp$grad(gp$X))
-      # if (!(j %in% c(4,7,9))) {
-      if (!(kern_char %in% c("Triangle", "Exponential", "PowerExp"))) {
+      if (kernel_has_grad_at_self(gp$kernel)) {
         expect_true(!any(is.na(gpgradX)),
                     label=paste(j, kern_char, '!any(is.na(gpgradX))'))
       }
@@ -323,7 +335,7 @@ test_that("Cts kernels 2D", {
                   "Ignore", "Product", "Sum",
                   "Gaussian_isotropic", "Matern52_isotropic",
                   "Matern32_isotropic", "Exponential_isotropic",
-                  "Triangle_isotropic")
+                  "Triangle_isotropic", "PowerExp_multiple_alpha")
   kern_list <- list(0,0,0,0,0,0,
                     0,0,0,0,
                     IgnoreIndsKernel$new(Gaussian$new(D=1), 2),
@@ -333,7 +345,8 @@ test_that("Cts kernels 2D", {
                     Matern52$new(D=2, isotropic=T),
                     Matern32$new(D=2, isotropic=T),
                     Exponential$new(D=2, isotropic=T),
-                    Triangle$new(D=2, isotropic=T))
+                    Triangle$new(D=2, isotropic=T),
+                    PowerExp$new(D=2, alpha = c(1.95, 1.5)))
   stopifnot(length(kern_chars) == length(kern_list))
   for (j in 1:length(kern_chars)) {
     # Don't set seed inside ttm, it'll defeat the purpose
@@ -554,7 +567,7 @@ test_that("Cts kernels 2D", {
                      label=paste(j, kern_char, 'gp$grad'))
         # grad at self shouldn't be zero, except for Triangle, Exponential, PowerExp
         expect_no_error(gpgradX <- gp$grad(gp$X))
-        if (!(j %in% c(4,7,9, 17, 18))) {
+        if (kernel_has_grad_at_self(gp$kernel)) {
           ttm_expect_true(!any(is.na(gpgradX)),
                           label=paste(j, kern_char, '!any(is.na(gpgradX))'))
         }
@@ -627,6 +640,17 @@ test_that("Cts kernels 2D", {
       expect_false(is.null(dC_shared))
       expect_true(all(is.finite(dC_shared)),
                   label = paste(j, kern_char, "dC_dparams shared coordinate"))
+      
+      # Check dC_dparams when X has a duplicate row
+      X_dup <- rbind(gp$X[1:2, , drop = FALSE], gp$X[1, ])
+      expect_no_error(
+        dC_dup <- gp$kernel$dC_dparams(
+          params = gp$kernel$param_optim_start(), X = X_dup, nug = gp$nug
+        )
+      )
+      expect_false(is.null(dC_dup))
+      expect_true(all(is.finite(dC_dup)),
+                  label = paste(j, kern_char, "dC_dparams duplicate row"))
 
       # Now check numeric gradient
       # Nugget gradient
