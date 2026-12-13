@@ -444,6 +444,7 @@ k_PowerExp <- function(alpha=1.95, beta, s2=1, D,
   )
 }
 
+#' @importFrom stats rnorm
 maybe_jitter <- function(x, jitter, lower, upper, sd = 1) {
   if (jitter) {
     x <- x + rnorm(length(x), 0, sd)

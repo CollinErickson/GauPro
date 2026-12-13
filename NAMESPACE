@@ -87,6 +87,7 @@ importFrom(stats,
   binom.test,
   model.frame,
   optim,
+  rnorm,
   runif
 )
 importFrom(tidyr,pivot_longer)
