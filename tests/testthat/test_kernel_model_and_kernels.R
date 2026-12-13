@@ -18,6 +18,19 @@ if (requireNamespace('testthatmulti', quietly = TRUE)) {
   ttm_expect_no_error <- testthat::expect_no_error
 }
 
+kernel_has_grad_at_self <- function(kern) {
+  if (inherits(kern, c("GauPro_kernel_product", "GauPro_kernel_sum"))) {
+    return(kernel_has_grad_at_self(kern$k1) && kernel_has_grad_at_self(kern$k2))
+  }
+  if (inherits(kern, "GauPro_kernel_IgnoreInds")) {
+    return(kernel_has_grad_at_self(kern$kernel))
+  }
+  if (inherits(kern, "GauPro_kernel_PowerExp")) {
+    return(all(kern$alpha > 1))
+  }
+  !inherits(kern, c("GauPro_kernel_Triangle", "GauPro_kernel_Exponential"))
+}
+
 # Cts kernels 1D ----
 test_that("Cts kernels 1D", {
   n <- sample(11:18, 1)
@@ -183,8 +196,7 @@ test_that("Cts kernels 1D", {
                    label=paste(j, kern_char, 'gp$grad'))
       # grad at self shouldn't be zero, except for Triangle, Exponential, PowerExp.
       expect_no_error(gpgradX <- gp$grad(gp$X))
-      # if (!(j %in% c(4,7,9))) {
-      if (!(kern_char %in% c("Triangle", "Exponential", "PowerExp"))) {
+      if (kernel_has_grad_at_self(gp$kernel)) {
         expect_true(!any(is.na(gpgradX)),
                     label=paste(j, kern_char, '!any(is.na(gpgradX))'))
       }
@@ -554,7 +566,7 @@ test_that("Cts kernels 2D", {
                      label=paste(j, kern_char, 'gp$grad'))
         # grad at self shouldn't be zero, except for Triangle, Exponential, PowerExp
         expect_no_error(gpgradX <- gp$grad(gp$X))
-        if (!(j %in% c(4,7,9, 17, 18))) {
+        if (kernel_has_grad_at_self(gp$kernel)) {
           ttm_expect_true(!any(is.na(gpgradX)),
                           label=paste(j, kern_char, '!any(is.na(gpgradX))'))
         }
