@@ -1,15 +1,18 @@
-I received an email from Brian Ripley on 2025-11-13 to fix the issues on
+I received an email from Brian Ripley on 2026-12-20 to fix the issues on
 https://cran.r-project.org/web/checks/check_results_GauPro.html before
-2025-11-27.
-It was one test that failed on multiple systems.
-I made changes to tests to avoid the error.
+2027-01-11.
 
-I submitted a version on 2025-11-18 that was rejected due to a documentation
-error. I have fixed it.
+There was a test failure. I actually fixed it last week.
+I was waiting to submit until making some other changes,
+but since CRAN is shutting down for two weeks
+and I don't want to get delisted, I am submitting this now.
+
+There are a few other minor bug fixes and features also in this change,
+but the main reason for this update is to fix the CRAN failure.
 
 
 ## Test environments
-* local Windows 11 install, R 4.5.2
+* local Windows 11 install, R 4.6.2
 * R-hub builder (multiple)
 * Ubuntu via GitHub Actions
 * Win-builder (devel and release)
@@ -19,7 +22,7 @@ error. I have fixed it.
 
 (Note to self: check Rhub with rhub::rhub_check(), then 1,3,5,20,22,30)
 
-* local Windows 11 (11/19/25): 0 errors/warnings/notes
+* local Windows 11 (12/21/26): 0 errors/warnings/notes
 
 * local Windows 11, _R_CHECK_DEPENDS_ONLY_=TRUE (11/19/25): 0 errors/warnings/notes
 
