@@ -1,4 +1,6 @@
-# GauPro 0.2.17.9000
+# GauPro 0.2.18
+
+Fixed issues with PowExp and Exponential kernel. Should fix error on CRAN.
 
 # GauPro 0.2.17
 
