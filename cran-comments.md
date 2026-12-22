@@ -29,7 +29,7 @@ Note that the Mac OS build checks didn't work due to system issues, not my code.
 
 * local Windows 11, _R_CHECK_DEPENDS_ONLY_=TRUE (12/21/26): 0 errors/warnings/notes
 
-* GitHub Actions, Ubuntu (11/19/25): OK
+* GitHub Actions, Ubuntu (12/21/26): OK
 
 * R-Hub
   intel (12/21/26): OK
@@ -45,7 +45,7 @@ Note that the Mac OS build checks didn't work due to system issues, not my code.
 
 * Win-Builder, release (12/21/26): OK
 
-* macOS builder, devel (12/21/25): N/A, unable to run it (HTTP 502 Bad Gateway)
+* macOS builder, devel (12/21/26): N/A, unable to run it (HTTP 502 Bad Gateway)
 
 * macOS builder, release (12/21/26): N/A, unable to run it (HTTP 502 Bad Gateway)
 
